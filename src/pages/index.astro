@@ -23,14 +23,56 @@ import { spotlightProducts } from '@/data/spotlight-products';
 const work = (await getCollection('work'))
   .filter((w) => w.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
-const content = galleryContent.parse(json);
+// Keep the public product catalog available after the engineering case studies.
+const content = galleryContent.parse({
+  ...json,
+  sections: [
+    {
+      kind: 'grid',
+      id: 'focus',
+      eyebrow: '// engineering decisions',
+      title: 'Engineering decisions in practice.',
+      lede: 'Two production systems at FrontPage and Vault. Two independent experiments in model evaluation and tool use.',
+      items: [
+        {
+          label: 'Backend · Go and Kafka',
+          title:
+            'A price can move from 100 to 101 and back between screen refreshes. I built separate paths for live prices and replay.',
+          href: '/blog/market-data-replay',
+        },
+        {
+          label: 'Financial planning · Go',
+          title:
+            'A retirement plan counted the same savings twice. Replay and 50,000 randomized checks caught errors that unit tests missed.',
+          href: '/blog/financial-engine-checks',
+        },
+        {
+          label: 'Applied AI · Model evaluation',
+          title:
+            'My intent router scored 95.5% on familiar examples. Accuracy fell to 57.1% on 63 fresh synthetic requests. I decided against shipping it.',
+          href: '/blog/router-holdout-shift',
+        },
+        {
+          label: 'Agent infrastructure · Tool calling',
+          title:
+            'I trained a 4B model on 99 tool traces. It solved 38 of 40 file tasks, up from 24. A second evaluation exposed what it lost.',
+          href: '/blog/distilling-a-file-agent',
+        },
+      ].map((item) => ({ ...item, image: '/og.png', alt: item.label })),
+    },
+    ...json.sections.filter((section) => section.id !== 'focus'),
+    ...json.sections
+      .filter((section) => section.id === 'focus')
+      .map((section) => ({ ...section, id: 'projects' })),
+  ],
+});
 content.nav = navLinks.map((link) => ({
   ...link,
   label: link.label.toLowerCase(),
 }));
 
 for (const section of content.sections) {
-  if (section.kind === 'statement' && section.id === 'focus') {
+  if (section.kind === 'statement' && section.id === 'projects') {
     section.rows = spotlightProducts.map((project) => ({
       title: project.label,
       body: `${project.description} ${project.url}`,
@@ -63,7 +105,7 @@ if (content.footer) {
     { label: 'privacy', href: '/privacy' },
     {
       label: 'site source',
-      href: 'https://github.com/sarthakagrawal927/portfolio',
+      href: 'https://github.com/Significant-Hobbies/portfolio',
     },
     ...socials
       .filter((social) => social.label !== 'Email')
@@ -166,48 +208,48 @@ galleryContent.parse(content);
   html[data-mode] main > section:first-child .motion-parallax {
     background-position: 65% center;
   }
-  html[data-mode] #focus h2,
-  html[data-mode] #work h2,
+  html[data-mode] #projects h2,
+  html[data-mode] :is(#focus, #work) h2,
   html[data-mode] #directory h2 {
     font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
   }
-  html[data-mode] #focus p.ui-case,
-  html[data-mode] #work p.ui-case {
+  html[data-mode] #projects p.ui-case,
+  html[data-mode] :is(#focus, #work) p.ui-case {
     font-family: var(--font-mono);
     font-size: 0.75rem;
   }
-  html[data-mode] #focus dl > div {
+  html[data-mode] #projects dl > div {
     grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr);
   }
-  html[data-mode] #focus dd {
+  html[data-mode] #projects dd {
     overflow-wrap: anywhere;
     font-size: 1rem;
     line-height: 1.6;
   }
-  html[data-mode] #work ul {
+  html[data-mode] :is(#focus, #work) ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  html[data-mode] #work li {
+  html[data-mode] :is(#focus, #work) li {
     border-top: 1px solid var(--border);
     padding-top: 1.25rem;
   }
   /* Gallery requires tile images. Until real captures exist, keep its links
      as text rather than repeat the portfolio social card in every tile. */
-  html[data-mode] #work a > div:has(img[src="/og.png"]) {
+  html[data-mode] :is(#focus, #work) a > div:has(img[src="/og.png"]) {
     display: none;
   }
-  html[data-mode] #work a > p.ui-case {
+  html[data-mode] :is(#focus, #work) a > p.ui-case {
     font-family: var(--font-display);
     font-size: 1.125rem;
   }
-  html[data-mode] #work a > p:last-child {
+  html[data-mode] :is(#focus, #work) a > p:last-child {
     color: var(--muted-foreground);
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.6;
   }
-  html[data-mode] #work a:hover > p.ui-case {
+  html[data-mode] :is(#focus, #work) a:hover > p.ui-case {
     color: var(--brand);
   }
   html[data-mode] #directory {
@@ -227,10 +269,10 @@ galleryContent.parse(content);
     html[data-mode] main > section:first-child .motion-parallax {
       background-image: url("/images/personal-workbench-mobile.webp") !important;
     }
-    html[data-mode] #work ul {
+    html[data-mode] :is(#focus, #work) ul {
       grid-template-columns: minmax(0, 1fr);
     }
-    html[data-mode] #focus dl > div {
+    html[data-mode] #projects dl > div {
       grid-template-columns: minmax(0, 1fr);
     }
   }
