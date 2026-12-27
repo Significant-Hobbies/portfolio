@@ -20,3 +20,32 @@ export const finishedBooks: FinishedBook[] = [
   { title: 'The Alchemist', author: 'Paulo Coelho' },
   { title: 'The Go-Giver', author: 'Bob Burg and John David Mann' },
 ];
+
+export const currentBooks = [
+  {
+    label: 'Currently reading',
+    books: [
+      { title: 'The Mom Test', author: 'Rob Fitzpatrick' },
+      { title: 'Four Thousand Weeks', author: 'Oliver Burkeman' },
+      { title: 'Don’t Make Me Think, Revisited', author: 'Steve Krug' },
+      { title: 'Exhalation', author: 'Ted Chiang' },
+      { title: 'AI Engineering', author: 'Chip Huyen' },
+      {
+        title: 'Smallville Season 11, Vol. 1: Guardian',
+        author: 'Bryan Q. Miller',
+      },
+      {
+        title: 'Designing Data-Intensive Applications',
+        author: 'Martin Kleppmann',
+      },
+      { title: 'A Psalm for the Wild-Built', author: 'Becky Chambers' },
+    ],
+  },
+  {
+    label: 'Currently listening',
+    books: [
+      { title: 'Dungeon Crawler Carl', author: 'Matt Dinniman' },
+      { title: 'Children of Time', author: 'Adrian Tchaikovsky' },
+    ],
+  },
+];
