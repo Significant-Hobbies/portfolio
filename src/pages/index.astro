@@ -23,7 +23,7 @@ import { spotlightProducts } from '@/data/spotlight-products';
 const work = (await getCollection('work'))
   .filter((w) => w.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
-// Keep the public product catalog available after the engineering case studies.
+// Keep the full product catalog in the footer and link selected engineering examples here.
 const content = galleryContent.parse({
   ...json,
   sections: [
@@ -61,9 +61,51 @@ const content = galleryContent.parse({
       ].map((item) => ({ ...item, image: '/og.png', alt: item.label })),
     },
     ...json.sections.filter((section) => section.id !== 'focus'),
-    ...json.sections
-      .filter((section) => section.id === 'focus')
-      .map((section) => ({ ...section, id: 'projects' })),
+    {
+      kind: 'grid',
+      id: 'projects',
+      eyebrow: '// independent projects',
+      title: 'From model training to production software.',
+      lede: 'Open a benchmark, follow a request through the code, or try a product in your browser.',
+      items: [
+        {
+          label: 'PostTrainLLM · Model evaluation',
+          title:
+            'Compare the latency and accuracy of local intent routers on 63 fresh synthetic requests.',
+          href: 'https://posttrainllm.com/evaluate-local-llm#pace-v8',
+        },
+        {
+          label: 'CodeVetter · Code review',
+          title:
+            'The harness caught two more bugs than a single model call. Inspect the 29 false positives alongside the hits.',
+          href: 'https://codevetter.com/benchmark/',
+        },
+        {
+          label: 'Free AI · Provider routing',
+          title:
+            'Follow the gateway code that tracks provider health and temporarily skips failing models.',
+          href: 'https://github.com/sass-maker/free-ai/blob/main/src/state/health-do.ts',
+        },
+        {
+          label: 'Knowledge Base · Retrieval',
+          title:
+            'See how a query returns cited passages and how a separate check compares answer terms with the evidence.',
+          href: 'https://github.com/sass-maker/knowledge-base/blob/main/cloudflare/worker/src/query.ts',
+        },
+        {
+          label: 'SWE Interview Prep · React state',
+          title:
+            'Inspect regression tests for two editor bugs. Switching exercises carried over old drafts, and late saves could fail to load.',
+          href: 'https://github.com/Significant-Hobbies/swe-interview-prep/blob/main/docs/knowledge/exercise-persistence-qualification.md',
+        },
+        {
+          label: 'RolePatch · Full-stack product',
+          title:
+            'Try tailoring a résumé, inspect the changes and export the result from your browser.',
+          href: 'https://rolepatch.com/',
+        },
+      ].map((item) => ({ ...item, image: '/og.png', alt: item.label })),
+    },
   ],
 });
 content.nav = navLinks.map((link) => ({
@@ -72,12 +114,6 @@ content.nav = navLinks.map((link) => ({
 }));
 
 for (const section of content.sections) {
-  if (section.kind === 'statement' && section.id === 'projects') {
-    section.rows = spotlightProducts.map((project) => ({
-      title: project.label,
-      body: `${project.description} ${project.url}`,
-    }));
-  }
   if (section.kind === 'grid' && section.id === 'work') {
     section.lede = `${work.length} ${work.length === 1 ? 'project' : 'projects'} from my professional and personal work — what the problem was, what I built, and what changed.`;
     section.items = work.map((entry) => {
@@ -208,48 +244,41 @@ galleryContent.parse(content);
   html[data-mode] main > section:first-child .motion-parallax {
     background-position: 65% center;
   }
-  html[data-mode] #projects h2,
-  html[data-mode] :is(#focus, #work) h2,
+  html[data-mode] :is(#focus, #work, #projects) h2,
   html[data-mode] #directory h2 {
     font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
   }
-  html[data-mode] #projects p.ui-case,
-  html[data-mode] :is(#focus, #work) p.ui-case {
+  html[data-mode] :is(#focus, #work, #projects) p.ui-case {
     font-family: var(--font-mono);
     font-size: 0.75rem;
   }
-  html[data-mode] #projects dl > div {
-    grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr);
-  }
-  html[data-mode] #projects dd {
-    overflow-wrap: anywhere;
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-  html[data-mode] :is(#focus, #work) ul {
+  html[data-mode] :is(#focus, #work, #projects) ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  html[data-mode] :is(#focus, #work) li {
+  html[data-mode] :is(#focus, #work, #projects) li {
     border-top: 1px solid var(--border);
     padding-top: 1.25rem;
   }
   /* Gallery requires tile images. Until real captures exist, keep its links
      as text rather than repeat the portfolio social card in every tile. */
-  html[data-mode] :is(#focus, #work) a > div:has(img[src="/og.png"]) {
+  html[data-mode]
+    :is(#focus, #work, #projects)
+    a
+    > div:has(img[src="/og.png"]) {
     display: none;
   }
-  html[data-mode] :is(#focus, #work) a > p.ui-case {
+  html[data-mode] :is(#focus, #work, #projects) a > p.ui-case {
     font-family: var(--font-display);
     font-size: 1.125rem;
   }
-  html[data-mode] :is(#focus, #work) a > p:last-child {
+  html[data-mode] :is(#focus, #work, #projects) a > p:last-child {
     color: var(--muted-foreground);
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.6;
   }
-  html[data-mode] :is(#focus, #work) a:hover > p.ui-case {
+  html[data-mode] :is(#focus, #work, #projects) a:hover > p.ui-case {
     color: var(--brand);
   }
   html[data-mode] #directory {
@@ -269,10 +298,7 @@ galleryContent.parse(content);
     html[data-mode] main > section:first-child .motion-parallax {
       background-image: url("/images/personal-workbench-mobile.webp") !important;
     }
-    html[data-mode] :is(#focus, #work) ul {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    html[data-mode] #projects dl > div {
+    html[data-mode] :is(#focus, #work, #projects) ul {
       grid-template-columns: minmax(0, 1fr);
     }
   }
