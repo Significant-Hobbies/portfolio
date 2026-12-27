@@ -36,22 +36,26 @@ const content = galleryContent.parse({
       items: [
         {
           label: 'Backend · Go and Kafka',
-          title: 'A price can move from 100 to 101 and back between screen refreshes. I built separate paths for live prices and replay.',
+          title:
+            'A price can move from 100 to 101 and back between screen refreshes. I built separate paths for live prices and replay.',
           href: '/blog/market-data-replay',
         },
         {
           label: 'Financial planning · Go',
-          title: 'A retirement plan counted the same savings twice. Replay and 50,000 randomized checks caught errors that unit tests missed.',
+          title:
+            'A retirement plan counted the same savings twice. Replay and 50,000 randomized checks caught errors that unit tests missed.',
           href: '/blog/financial-engine-checks',
         },
         {
           label: 'Applied AI · Model evaluation',
-          title: 'My intent router scored 95.5% on familiar examples. Accuracy fell to 57.1% on 63 fresh synthetic requests. I decided against shipping it.',
+          title:
+            'My intent router scored 95.5% on familiar examples. Accuracy fell to 57.1% on 63 fresh synthetic requests. I decided against shipping it.',
           href: '/blog/router-holdout-shift',
         },
         {
           label: 'Agent infrastructure · Tool calling',
-          title: 'I trained a 4B model on 99 tool traces. It solved 38 of 40 file tasks, up from 24. A second evaluation exposed what it lost.',
+          title:
+            'I trained a 4B model on 99 tool traces. It solved 38 of 40 file tasks, up from 24. A second evaluation exposed what it lost.',
           href: '/blog/distilling-a-file-agent',
         },
       ].map((item) => ({ ...item, image: '/og.png', alt: item.label })),
