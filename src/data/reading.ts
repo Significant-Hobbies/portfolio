@@ -7,6 +7,8 @@ type FinishedBook = {
 
 // Add confirmed finishes at the top. Leave unknown dates and formats unset.
 export const finishedBooks: FinishedBook[] = [
+  { title: 'Advice from a Blob', author: 'Lennnie' },
+  { title: 'The 48 Laws of Power', author: 'Robert Greene' },
   { title: 'The Book of Clarity', author: 'Paras Chopra' },
   { title: 'Big Mushy Happy Lump', author: 'Sarah Andersen' },
   { title: 'A Very Punchable Face', author: 'Colin Jost' },
@@ -27,6 +29,7 @@ export const currentBooks = [
   {
     label: 'Currently reading',
     books: [
+      { title: 'Co-Intelligence', author: 'Ethan Mollick' },
       { title: 'The Mom Test', author: 'Rob Fitzpatrick' },
       { title: 'Four Thousand Weeks', author: 'Oliver Burkeman' },
       { title: 'Don’t Make Me Think, Revisited', author: 'Steve Krug' },
