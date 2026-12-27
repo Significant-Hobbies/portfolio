@@ -43,16 +43,22 @@ test('spotlight follows only shareable primary work and the directory entry', as
     ),
     false
   );
+  const primary = catalog.directory
+    .filter((project) => project.lifecycle === 'primary' && project.shareable)
+    .map((project) => project.id)
+    .sort();
+  assert.ok(primary.length > 0);
   assert.deepEqual(
     catalog.products
       .filter((project) => project.spotlight)
-      .map((project) => project.id),
-    ['codevetter', 'posttrainllm']
+      .map((project) => project.id)
+      .sort(),
+    primary
   );
   assert.equal(
     catalog.products
       .filter((project) => project.spotlight)
-      .every((project) => project.lifecycle === 'primary'),
+      .every((project) => project.lifecycle === 'primary' && project.shareable),
     true
   );
   assert.match(source, /project.spotlight \|\| project.id === 'saas-maker'/);
