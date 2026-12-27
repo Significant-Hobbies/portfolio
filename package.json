@@ -68,9 +68,18 @@
     "patchedDependencies": {
       "@saas-maker/templates@0.1.18": "patches/saas-maker-templates-footer-retry-0.1.18.patch"
     },
+    "packageExtensions": {
+      "@astrojs/astro2tsx@0.1.2": {
+        "dependencies": {
+          "@emnapi/runtime": "1.11.3"
+        }
+      }
+    },
     "overrides": {
-      "vite@>=6.0.0 <6.4.5": "6.4.5",
-      "vite@>=8.0.0 <8.3.5": "8.3.5",
+      "vite@>=6.0.0 <6.4.6": "6.4.6",
+      "vite@>=8.0.0 <8.3.7": "8.3.7",
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
+      "css-select@6.0.0>domutils": "4.1.2",
       "smol-toml": "1.9.0",
       "zod@>=4.0.0 <4.6.6": "4.6.6",
       "undici@>=8.0.0 <8.12.2": "8.12.2"

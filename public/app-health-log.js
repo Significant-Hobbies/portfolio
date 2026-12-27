@@ -59,6 +59,7 @@
     },
     true,
   );
+  var projectLinkReported = false;
   document.addEventListener(
     "click",
     function (e) {
@@ -70,12 +71,15 @@
           : null;
       var trackedName =
         tracked && tracked.getAttribute("data-app-health-event");
-      if (
-        trackedName &&
-        window.appHealth &&
-        typeof window.appHealth.track === "function"
-      )
-        window.appHealth.track(trackedName);
+      if (trackedName && window.appHealth) {
+        if (trackedName === "project_link_clicked") {
+          if (!projectLinkReported && typeof window.appHealth.trackOnNextBatch === "function") {
+            projectLinkReported = window.appHealth.trackOnNextBatch(trackedName) === true;
+          }
+        } else if (typeof window.appHealth.track === "function") {
+          window.appHealth.track(trackedName);
+        }
+      }
       var name = t && t.getAttribute("data-log");
       if (name)
         send(name, {
