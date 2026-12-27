@@ -9,12 +9,12 @@ export const site = {
   alternateNames: ['sarthakagrawal927', 'sarthakagrawal.dev'],
   initials: 'SA',
   /** Headline role — what the whole site is positioned around. */
-  role: 'AI Infrastructure & Product Engineer',
+  role: 'Backend & Applied AI Engineer',
   /** One-line hero statement. */
-  tagline: 'I build dependable AI products, from infrastructure to interface.',
+  tagline: 'I build financial software and AI agents.',
   /** Short blurb for SEO / meta description. */
   description:
-    'Sarthak Agrawal is an AI infrastructure and product engineer building dependable local tools, model systems, and research products.',
+    'Sarthak Agrawal builds Go services, AI agents and full-stack financial software. Explore production case studies, runnable evaluations and role-specific résumés.',
   /** Used for canonical URLs & OG tags. Keep in sync with astro.config.mjs `site`. */
   url: 'https://sarthakagrawal.dev',
   image: 'https://avatars.githubusercontent.com/u/43884471?v=4',
@@ -41,7 +41,7 @@ export const site = {
     'sass-maker',
   ],
   /** Availability badge in the nav. Set to null to hide. */
-  availability: 'Open to AI infra & product roles',
+  availability: 'India · Open to remote work',
 } as const;
 
 /** Primary nav + command-palette destinations. */

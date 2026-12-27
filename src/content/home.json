@@ -1,8 +1,8 @@
 {
   "template": "gallery",
   "page": {
-    "title": "Sarthak Agrawal — AI Infrastructure & Product Engineer",
-    "description": "Sarthak Agrawal is an AI infrastructure and product engineer building dependable local tools, model systems, and research products.",
+    "title": "Sarthak Agrawal — Backend & Applied AI Engineer",
+    "description": "Sarthak Agrawal builds Go services, AI agents and full-stack financial software. Explore production case studies, runnable evaluations and role-specific résumés.",
     "theme": "base",
     "mode": "dark",
     "motion": false,
@@ -24,7 +24,7 @@
           "@type": "ProfilePage",
           "@id": "https://sarthakagrawal.dev/#profile-page",
           "url": "https://sarthakagrawal.dev",
-          "name": "Sarthak Agrawal — AI Infrastructure & Product Engineer",
+          "name": "Sarthak Agrawal — Backend & Applied AI Engineer",
           "mainEntity": {
             "@id": "https://sarthakagrawal.dev/#person"
           }
@@ -34,8 +34,8 @@
           "@id": "https://sarthakagrawal.dev/#person",
           "name": "Sarthak Agrawal",
           "alternateName": ["sarthakagrawal927", "sarthakagrawal.dev"],
-          "jobTitle": "AI Infrastructure & Product Engineer",
-          "description": "Sarthak Agrawal is an AI infrastructure and product engineer building dependable local tools, model systems, and research products.",
+          "jobTitle": "Backend & Applied AI Engineer",
+          "description": "Sarthak Agrawal builds Go services, AI agents and full-stack financial software. Explore production case studies, runnable evaluations and role-specific résumés.",
           "url": "https://sarthakagrawal.dev",
           "image": "https://avatars.githubusercontent.com/u/43884471?v=4",
           "email": "mailto:sarthakagrawal927@gmail.com",
@@ -106,9 +106,9 @@
     "href": "/resume"
   },
   "hero": {
-    "eyebrow": "Sarthak Agrawal · AI Infrastructure & Product Engineer",
-    "title": "I build dependable *AI products*, from infrastructure to interface.",
-    "lede": "I'm Sarthak Agrawal, an AI infrastructure and product engineer. CodeVetter and PostTrainLLM are my primary focus; the latter is a public research lab, and SaaS Maker keeps the wider directory and shared workshop visible.",
+    "eyebrow": "Sarthak Agrawal · Backend & Applied AI Engineer",
+    "title": "I build *financial software* and AI agents.",
+    "lede": "I own the Go backend for financial planning at Vault and shipped its web app in English and Arabic. At FrontPage, I built live market data systems as daily users grew from 15K to 200K in 14 weeks.",
     "primary": {
       "label": "see what I’m building",
       "href": "#focus"
@@ -118,7 +118,7 @@
       "href": "#work"
     },
     "status": {
-      "label": "Open to AI infra & product roles"
+      "label": "India · Open to remote work"
     },
     "image": "/images/personal-workbench.webp"
   },
@@ -128,7 +128,7 @@
       "id": "focus",
       "eyebrow": "// current focus",
       "title": "Working experiments you can explore.",
-      "lede": "PostTrainLLM offers a working browser model playground. SaaS Maker lists the experiments and reference projects with a useful public surface.",
+      "lede": "Would you ship a router that scored 95.5%? PostTrainLLM shows why I ruled it out. CodeVetter lets you compare the bugs and false positives found with and without a review harness.",
       "rows": [
         {
           "title": "CodeVetter",
@@ -148,7 +148,7 @@
       "kind": "grid",
       "id": "work",
       "eyebrow": "// selected work",
-      "title": "A few things I've built.",
+      "title": "Production systems and experiments.",
       "lede": "5 projects from my professional and personal work — what the problem was, what I built, and what changed.",
       "items": [
         {
@@ -203,7 +203,7 @@
   "footer": {
     "catalogId": "sarthakagrawal-personal",
     "capture": "newsletter",
-    "summary": "Sarthak Agrawal is an AI infrastructure and product engineer building dependable local tools, model systems, and research products.",
+    "summary": "Sarthak Agrawal builds Go services, AI agents and full-stack financial software. Explore production case studies, runnable evaluations and role-specific résumés.",
     "privacyUrl": "/privacy",
     "links": [
       {
