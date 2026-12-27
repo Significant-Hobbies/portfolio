@@ -37,7 +37,7 @@ export const resumeTrackMeta: Record<
     pdfPath: site.resumePdf,
     pdfFileName: 'Sarthak_Agrawal_Resume_AI_Infra.pdf',
     summary:
-      'Backend and AI infrastructure engineer with 4+ years building production services, real-time data pipelines, LLM agents, and developer tools in Go, Python, TypeScript, and Rust. Own a Go financial-planning backend, shipped systems that scaled from 15K to 200K DAU, and build AI pipelines where models transcribe and code does the math.',
+      'Backend and applied AI engineer with 4+ years building financial software and agent runtimes. I own Polaris’s Go backend at Vault Wealth, shipped its React.js web app in English and Arabic, and built Node.js services at FrontPage.',
   },
   backend: {
     label: 'Backend',
@@ -46,7 +46,7 @@ export const resumeTrackMeta: Record<
     pdfPath: '/resume-backend.pdf',
     pdfFileName: 'Sarthak_Agrawal_Resume_Backend.pdf',
     summary:
-      'Backend engineer with 4+ years building production services, real-time data pipelines, and durable workflows in Go, Node.js/TypeScript, and Python. Own a Go financial-planning backend validated against 96 years of market history, built a Kafka stock-data pipeline that scaled from 15K to 200K DAU, and cut workflow failures by 90% with Temporal.',
+      'Backend engineer with 4+ years building Go and Node.js services. I own Vault’s financial planning backend and cut workflow failures by 90% with Temporal. I built FrontPage’s market data pipeline as the platform grew from 15K to 200K daily users in 14 weeks.',
   },
   'full-stack': {
     label: 'Full stack',
@@ -55,7 +55,7 @@ export const resumeTrackMeta: Record<
     pdfPath: '/resume-full-stack.pdf',
     pdfFileName: 'Sarthak_Agrawal_Resume_Full_Stack.pdf',
     summary:
-      'Full-stack engineer with 4+ years shipping products end to end: Go and Node.js services, React and Tailwind front ends, real-time features over Socket.IO, payments, and notifications. Shipped an English/Arabic right-to-left fintech app, helped a consumer fintech app grow from 15K to 200K DAU, and launched personal products on web and mobile.',
+      'Backend-focused full-stack engineer with 4+ years shipping Go and Node.js services and React.js interfaces. I own the financial planning backend at Vault Wealth and shipped the web app in English and right-to-left Arabic.',
   },
 };
 
@@ -83,7 +83,7 @@ const experience: Experience[] = [
     period: 'Feb 2025 — Present',
     bullets: [
       {
-        text: 'Built and own the Go financial-planning backend for the UAE and Saudi markets, from its API and scheduled jobs to the projection, recommendation, and data-import engines below.',
+        text: 'Own the Go APIs, scheduled jobs and projection engine for Polaris, Vault’s financial planning product.',
         tracks: ALL,
       },
       {
@@ -92,11 +92,11 @@ const experience: Experience[] = [
         pdf: ['ai-infra', 'backend'],
       },
       {
-        text: 'Built a recommendations engine that precomputes every option’s what-if result, so the numbers always match what the client sees on click: 0 mismatches across 1,416 options on real accounts, at 18 ms per account. It replaced a 20-type system in which only 7 types ever fired.',
+        text: 'Built the Polaris recommendation engine. Its detail pages became Vault’s #1 source of advisor bookings. The engine precomputed outcomes in 18 ms per account, with every preview matching the result across 1,416 options tested.',
         tracks: ALL,
       },
       {
-        text: 'Built a pre-merge safety net that replays every planning-engine change against a copy of all client profiles and diffs it with production, plus a 50,000-case randomized test that money is never created or lost; together they caught bugs unit tests missed, including a seven-figure double count of retirement savings.',
+        text: 'Compared projections before and after code changes and tested 50,000 simulated scenarios. These checks caught a bug that counted retirement savings twice.',
         tracks: ['ai-infra', 'backend'],
       },
       {
@@ -110,7 +110,7 @@ const experience: Experience[] = [
         pdf: ['backend'],
       },
       {
-        text: 'Built AI document-import pipelines where the model can’t get the math wrong: the model only transcribes and labels, while Go code does the arithmetic and checks it against the statement’s running balance; 893 of 895 transactions reconciled to the smallest currency unit. Also built a monthly fund-factsheet pipeline with Claude.',
+        text: 'Built a statement importer that uses an LLM to transcribe transactions and Go to check running balances. In testing, 893 of 895 transactions reconciled to the smallest currency unit.',
         tracks: ALL,
         pdf: ['ai-infra', 'full-stack'],
       },
@@ -124,7 +124,7 @@ const experience: Experience[] = [
         tracks: ALL,
       },
       {
-        text: 'Cut the release end-to-end test gate from about 80 minutes (it timed out on every release) to about 7, with 315 tests passing after fixing 48 already failing on main; made the local suite 12.8× faster (30 to 2.5 minutes) and freed about 363 CI minutes a day.',
+        text: 'Cut end-to-end release testing from about 80 minutes to 7 by fixing 48 failing tests and bringing all 315 to green.',
         tracks: ALL,
         pdf: ['backend', 'full-stack'],
       },
@@ -133,7 +133,7 @@ const experience: Experience[] = [
         tracks: ['full-stack'],
       },
       {
-        text: 'Built out the Storybook design system, brought web and iOS to 94.8% visual match across 78 screens, and migrated the web app from MUI to Tailwind.',
+        text: 'Migrated the React.js app from MUI to Tailwind, expanded Storybook and compared 78 screens across web and iOS.',
         tracks: ['full-stack'],
       },
     ],
@@ -168,8 +168,8 @@ const experience: Experience[] = [
         pdf: [],
       },
       {
-        text: 'Built a Node.js and MySQL (Prisma) microservice to manage the complete lifecycle of stock-fundamentals data.',
-        tracks: ['backend', 'full-stack'],
+        text: 'Helped migrate services from Python to Node.js and built a stock fundamentals service using Prisma and MySQL.',
+        tracks: ALL,
         pdf: [],
       },
       {
@@ -192,7 +192,7 @@ const experience: Experience[] = [
         pdf: ['full-stack'],
       },
       {
-        text: 'Integrated Razorpay payments in Node.js, opening a new revenue stream and contributing to a 50% increase in overall revenue.',
+        text: 'Integrated Razorpay payments in Node.js.',
         tracks: ['backend', 'full-stack'],
       },
     ],
@@ -225,7 +225,7 @@ const projects: Project[] = [
         tracks: ['ai-infra', 'backend'],
       },
       {
-        text: 'Distilled a 4B specialist from ~99 frontier rollouts that scored 100% on a frontier-validated hard multi-turn tool-calling gate.',
+        text: 'Distilled 99 verified tool traces into a 4B model. Success on 40 held-out file tasks rose from 60% to 95%, but performance fell on tasks outside that domain.',
         tracks: ['ai-infra'],
       },
     ],
@@ -312,14 +312,14 @@ const skills: Tagged<{ label: string; items: string }>[] = [
     tracks: ['ai-infra'],
   },
   {
-    label: 'Backend & Data',
+    label: 'Web & Data',
     items:
-      'REST APIs, microservices, Kafka, Protocol Buffers, Temporal, MySQL, PostgreSQL, SQLite, Redis, Elasticsearch, ClickHouse, BigQuery, Milvus',
+      'Node.js, REST APIs, Kafka, Protocol Buffers, Temporal, MySQL, PostgreSQL, Redis, Milvus, React.js',
     tracks: ['ai-infra', 'backend'],
   },
   {
     label: 'Frontend & Mobile',
-    items: 'React, Next.js, Astro, Tailwind CSS, MUI, Socket.IO, Flutter',
+    items: 'React.js, Next.js, Astro, Tailwind CSS, MUI, Socket.IO, Flutter',
     tracks: ['full-stack'],
   },
   {
