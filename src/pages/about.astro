@@ -3,13 +3,14 @@ import { aboutParagraphs, toolbox } from '@/data/about';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeader from '@/components/astro/SectionHeader.astro';
 import Timeline from '@/components/astro/Timeline.astro';
+import { finishedBooks } from '@/data/reading';
 import { site } from '@/data/site';
 import { education } from '@/data/experience';
 ---
 
 <BaseLayout
   title="About"
-  description={`About ${site.name} — ${site.role}. Background, experience and the tools I build with.`}
+  description={`About ${site.name} — ${site.role}. My background, experience, tools and reading log.`}
 >
   <!-- Header -->
   <section class="border-b border-line">
@@ -109,6 +110,48 @@ import { education } from '@/data/experience';
             </div>
           ))}
       </div>
+    </div>
+  </section>
+  <section
+    id="self"
+    aria-labelledby="reading-title"
+    class="scroll-mt-16 border-t border-line bg-panel/40"
+  >
+    <div
+      class="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
+    >
+      <div>
+        <p class="kicker">// self</p>
+        <h2
+          id="reading-title"
+          class="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl"
+        >
+          Books I’ve finished.
+        </h2>
+        <p class="mt-4 font-mono text-sm text-muted">
+          {`${finishedBooks.length} books`}
+        </p>
+      </div>
+      <ol class="divide-y divide-line border-y border-line">
+        {finishedBooks.map((book, index) => (
+          <li class="flex items-baseline gap-4 py-4">
+            <span aria-hidden="true" class="font-mono text-xs text-accent">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div class="grid flex-1 gap-1 sm:grid-cols-[1.4fr_1fr] sm:items-baseline sm:gap-x-5">
+              <cite class="font-medium not-italic text-fg">{book.title}</cite>
+              <span class="text-sm text-muted sm:text-right">{book.author}</span>
+              {(book.finishedOn || book.format) && (
+                <span class="font-mono text-xs text-muted sm:col-span-2">
+                  {book.finishedOn && <time datetime={book.finishedOn}>{book.finishedOn}</time>}
+                  {book.finishedOn && book.format && ' · '}
+                  {book.format}
+                </span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 </BaseLayout>
