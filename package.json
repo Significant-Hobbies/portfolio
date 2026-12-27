@@ -50,6 +50,7 @@
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {
+    "@emnapi/runtime": "1.11.3",
     "@astrojs/check": "^0.9.4",
     "@biomejs/biome": "2.5.5",
     "@types/pdfkit": "^0.17.6",

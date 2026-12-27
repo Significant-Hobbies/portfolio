@@ -184,7 +184,7 @@ test('site publishes one canonical, externally corroborated person identity', as
   assert.match(headSource, /if \(isHome\)/);
 });
 
-test('only product links signal outbound intent, once per document', async () => {
+test('first product card click is counted once per document', async () => {
   const page = await readFile(`${ROOT}/src/pages/projects/index.astro`, 'utf8');
   const label = 'project_link_clicked';
   assert.equal(page.split(label).length, 2);
