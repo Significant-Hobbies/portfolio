@@ -40,4 +40,4 @@ FrontPage grew from **15,000 to 200,000 daily active users in 14 weeks** while I
 
 The first test I would run today is to pause a consumer, send a short burst and resume it. I would check the final displayed price and the replay sequence separately. The example above shows exactly how one check can pass while the other fails.
 
-[Explore the pipeline architecture](/work/realtime-pipeline) · [Read how I checked financial calculations](/blog/financial-engine-checks)
+[Explore the pipeline architecture](/work/realtime-pipeline) · [Read how I checked financial calculations](/blog/financial-engine-checks) · [See the backend résumé](/resume/backend)
