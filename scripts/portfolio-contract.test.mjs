@@ -184,7 +184,7 @@ test('site publishes one canonical, externally corroborated person identity', as
   assert.match(headSource, /if \(isHome\)/);
 });
 
-test('first product card click is counted once per document', async () => {
+test('first product card click uses spare batch capacity only', async () => {
   const page = await readFile(`${ROOT}/src/pages/projects/index.astro`, 'utf8');
   const label = 'project_link_clicked';
   assert.equal(page.split(label).length, 2);
@@ -216,7 +216,12 @@ test('first product card click is counted once per document', async () => {
   click(label);
   window.appHealth = { track: (...args) => calls.push(args) };
   click(null);
+  click(label);
   assert.equal(calls.length, 0);
+  window.appHealth.trackOnNextBatch = (name) => {
+    calls.push([name]);
+    return true;
+  };
   click(label);
   click(label);
   click('projects_opened');

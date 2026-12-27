@@ -50,7 +50,6 @@
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {
-    "@emnapi/runtime": "1.11.3",
     "@astrojs/check": "^0.9.4",
     "@biomejs/biome": "2.5.5",
     "@types/pdfkit": "^0.17.6",
@@ -68,6 +67,13 @@
     ],
     "patchedDependencies": {
       "@saas-maker/templates@0.1.18": "patches/saas-maker-templates-footer-retry-0.1.18.patch"
+    },
+    "packageExtensions": {
+      "@astrojs/astro2tsx@0.1.2": {
+        "dependencies": {
+          "@emnapi/runtime": "1.11.3"
+        }
+      }
     },
     "overrides": {
       "vite@>=6.0.0 <6.4.6": "6.4.6",
