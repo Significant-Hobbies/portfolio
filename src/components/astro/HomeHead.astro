@@ -1,5 +1,6 @@
 ---
-import '@/styles/geist-fallback.css';
+import navigationStyles from '@/styles/navigation.css?url';
+import ThemeHead from './ThemeHead.astro';
 import { ClientRouter } from 'astro:transitions';
 import Clarity from '@/components/astro/Clarity.astro';
 import { site } from '@/data/site';
@@ -37,26 +38,7 @@ import { site } from '@/data/site';
 <meta name="theme-color" content="#08090a">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:creator" content="@sarthakcodes">
-<script is:inline>
-  (() => {
-    const apply = () => {
-      let theme = 'dark';
-      try {
-        if (localStorage.getItem('sarthak-theme') === 'light') theme = 'light';
-      } catch {}
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-      document
-        .querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', theme === 'light' ? '#f7f9fc' : '#08090a');
-      document.querySelectorAll('fleet-footer-extension').forEach((footer) => {
-        footer.setAttribute('theme', theme);
-      });
-    };
-    apply();
-    document.addEventListener('astro:page-load', apply);
-    document.addEventListener('footer-connect', apply);
-  })();
-</script>
+<link rel="stylesheet" href={navigationStyles}>
+<ThemeHead />
 <ClientRouter />
 <Clarity />

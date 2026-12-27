@@ -25,6 +25,7 @@ assert.equal(catalog.surfaces.length, routes.length);
 const catalogRoutes = new Set(
   catalog.surfaces.map((surface) => new URL(surface.url).pathname)
 );
+let sharedHeader;
 for (const route of routes) {
   const normalizedRoute = route === '/' ? '/' : route;
   assert.ok(
@@ -37,6 +38,12 @@ for (const route of routes) {
 
   const htmlPath = route === '/' ? 'index.html' : `${route.slice(1)}.html`;
   const html = await readFile(path.join(DIST, htmlPath), 'utf8');
+  const headers =
+    html.match(/<header\b[^>]*data-portfolio-nav\b[^>]*>.*?<\/header>/gs) ?? [];
+  assert.equal(headers.length, 1, `${route} needs one portfolio navbar`);
+  sharedHeader ??= headers[0];
+  assert.equal(headers[0], sharedHeader, `${route} has a different navbar`);
+
   const canonicalUrl = new URL(route, ORIGIN).href;
   assert.equal(
     html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1],

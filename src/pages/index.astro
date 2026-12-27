@@ -10,6 +10,8 @@ import {
   studioFromProjects,
   studioProjectsFeed,
 } from '@saas-maker/ui/blocks/footer';
+import Nav from '@/components/astro/Nav.astro';
+import CommandPalette from '@/components/react/CommandPalette';
 import HomeHead from '@/components/astro/HomeHead.astro';
 import HomeScripts from '@/components/astro/HomeScripts.astro';
 import json from '@/content/home.json';
@@ -26,7 +28,6 @@ content.nav = navLinks.map((link) => ({
   ...link,
   label: link.label.toLowerCase(),
 }));
-content.headerAction = { label: 'résumé', href: site.resumeUrl };
 
 for (const section of content.sections) {
   if (section.kind === 'statement' && section.id === 'focus') {
@@ -94,7 +95,10 @@ galleryContent.parse(content);
 
 <Base {...baseProps(content)}>
   <HomeHead slot="head" />
-  <GalleryPage content={content} />
+  <GalleryPage content={content}>
+    <Nav slot="header" />
+  </GalleryPage>
+  <CommandPalette client:idle transition:persist />
   <address class="home-contact">
     <!--email_off--><a href={`mailto:${site.email}`}
       >{site.email}</a
@@ -104,7 +108,34 @@ galleryContent.parse(content);
 </Base>
 
 <style is:global>
-  /* Plain CSS: Gallery owns the home's only Tailwind utilities entry. */
+  html[data-mode] main {
+    padding-top: 4rem;
+  }
+  /* Gallery uses muted and accent for surfaces. The portfolio uses them for text. */
+  html[data-mode="dark"] {
+    --color-muted: var(--muted-foreground);
+    --color-accent: var(--brand);
+  }
+  html[data-mode] [data-portfolio-nav],
+  html[data-mode] .cmdk-content {
+    --muted: var(--color-muted);
+    --accent: var(--color-accent);
+  }
+  html[data-mode="light"] main {
+    --background: var(--color-base);
+    --foreground: var(--color-fg);
+    --muted-foreground: var(--color-muted);
+    --border: var(--color-line);
+    --brand-ink: var(--color-accent);
+    color: var(--foreground);
+    background: var(--background);
+  }
+  html[data-mode] main > section:first-child,
+  html[data-mode] #directory {
+    color: #e7e8ea;
+    --foreground: #e7e8ea;
+    --muted-foreground: #9296a0;
+  }
   .home-contact {
     padding: 1rem 1.25rem 2rem;
     font-style: normal;

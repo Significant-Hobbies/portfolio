@@ -1,0 +1,12 @@
+<script is:inline>
+  (() => {
+    let theme = 'dark';
+    try {
+      if (localStorage.getItem('sarthak-theme') === 'light') theme = 'light';
+    } catch {}
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    if (root.hasAttribute('data-mode')) root.dataset.mode = theme;
+    root.style.colorScheme = theme;
+  })();
+</script>
