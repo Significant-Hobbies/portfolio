@@ -37,4 +37,4 @@ I ruled out Pace v8 for production routing. The second test exposed a repeatable
 
 Before a release I would add a separate test for ambiguous and unsupported requests, then measure how often the router chooses to act when it should abstain.
 
-[Change the latency budget and inspect the results](https://posttrainllm.com/evaluate-local-llm#pace-v8) · [Read the evaluation record](https://github.com/PostTrainLLM/posttrainllm/blob/main/evals/everyday-benchmark/pace-intent-sealed-v1.md) · [Compare specialist and general models](/blog/distilling-a-file-agent)
+[Change the latency budget and inspect the results](https://posttrainllm.com/evaluate-local-llm#pace-v8) · [Read the evaluation record](https://github.com/PostTrainLLM/posttrainllm/blob/main/evals/everyday-benchmark/pace-intent-sealed-v1.md) · [Compare specialist and general models](/blog/distilling-a-file-agent) · [See how duplicate reports affect code review precision](/blog/measuring-code-review)
