@@ -37,7 +37,7 @@ export const resumeTrackMeta: Record<
     pdfPath: site.resumePdf,
     pdfFileName: 'Sarthak_Agrawal_Resume_AI_Infra.pdf',
     summary:
-      'Backend and applied AI engineer with 4+ years building financial software and agent runtimes. I own Polaris’s Go backend at Vault Wealth, shipped its React.js web app in English and Arabic, and built Node.js services at FrontPage.',
+      'Applied AI and backend engineer with 4+ years in fintech. I built a moderation agent and personalized feed at FrontPage. At Vault Wealth, I own the Go backend for Polaris and use language models to extract bank transactions for verification in Go.',
   },
   backend: {
     label: 'Backend',
@@ -46,7 +46,7 @@ export const resumeTrackMeta: Record<
     pdfPath: '/resume-backend.pdf',
     pdfFileName: 'Sarthak_Agrawal_Resume_Backend.pdf',
     summary:
-      'Backend engineer with 4+ years building Go and Node.js services. I own Vault’s financial planning backend and cut workflow failures by 90% with Temporal. I built FrontPage’s market data pipeline as the platform grew from 15K to 200K daily users in 14 weeks.',
+      'Backend engineer with 4+ years building Go and Node.js services. I own the financial planning backend at Vault Wealth. At FrontPage, I built the market data pipeline as the platform grew from 15K to 200K daily users in 14 weeks.',
   },
   'full-stack': {
     label: 'Full stack',
@@ -55,7 +55,7 @@ export const resumeTrackMeta: Record<
     pdfPath: '/resume-full-stack.pdf',
     pdfFileName: 'Sarthak_Agrawal_Resume_Full_Stack.pdf',
     summary:
-      'Backend-focused full-stack engineer with 4+ years shipping Go and Node.js services and React.js interfaces. I own the financial planning backend at Vault Wealth and shipped the web app in English and right-to-left Arabic.',
+      'Backend-focused full-stack engineer with 4+ years building Go and Node.js services. I own the financial planning backend at Vault Wealth and shipped its React.js app in English and right-to-left Arabic.',
   },
 };
 
@@ -92,7 +92,7 @@ const experience: Experience[] = [
         pdf: ['ai-infra', 'backend'],
       },
       {
-        text: 'Built the Polaris recommendation engine. Its detail pages became Vault’s #1 source of advisor bookings. The engine precomputed outcomes in 18 ms per account, with every preview matching the result across 1,416 options tested.',
+        text: 'Built the recommendation engine for Polaris. Its detail pages became Vault’s #1 source of advisor bookings. The engine computed previews in 18 ms per account, and all 1,416 previews tested matched the selected outcome.',
         tracks: ALL,
       },
       {
@@ -145,17 +145,17 @@ const experience: Experience[] = [
     period: 'Jan 2022 — Jan 2025',
     bullets: [
       {
-        text: 'Built a real-time stock-data pipeline with Go, Kafka, and Protocol Buffers, supporting product growth from 15K to 200K DAU in 14 weeks.',
+        text: 'Built a Go and Kafka pipeline that preserved market ticks for replay while Socket.IO delivered live prices to subscribed clients.',
         tracks: ALL,
       },
       {
-        text: 'Built RAG assistants on OpenAI APIs for support, learning, and general help; the moderation bot reduced human intervention in support queries by 90%.',
+        text: 'Built a retrieval-augmented moderation agent that checked replies against policy and escalated unresolved cases. Human intervention in support queries fell 90%.',
         tracks: ALL,
       },
       {
-        text: 'Built a personalized-feed pipeline using BERT embeddings, Milvus, GPT calls, and real-time BigQuery events for richer user vectors, increasing home-feed engagement by 40%.',
+        text: 'Ranked posts using BERT embeddings and Milvus, updating user preferences from live events. Home-feed engagement rose 40%.',
         tracks: ALL,
-        pdf: ['ai-infra', 'backend'],
+        pdf: ALL,
       },
       {
         text: 'Added queue-based batching and granular session controls, reducing session-refresh database calls by 92%.',
@@ -210,22 +210,22 @@ type Project = Tagged<{
 const projects: Project[] = [
   {
     name: 'PostTrainLLM',
-    tagline: 'Mac-first LLM factory, runtime, and evaluation platform',
+    tagline: 'Local model training, tool use and evaluation',
     stack: 'Swift/MLX, Python, TypeScript/WebGPU, C++/WASM',
     href: 'https://github.com/PostTrainLLM/posttrainllm',
     tracks: ['ai-infra', 'backend'],
     bullets: [
       {
-        text: 'Built a local Swift/MLX pipeline for data preparation, post-training (LoRA, distillation), evaluation gates, trace capture, packaging, and OpenAI-compatible serving, with Python reference implementations and a browser WebGPU/WASM runtime.',
+        text: 'Built a Swift and MLX pipeline for local model training, evaluation and serving. Rejected an intent router when accuracy fell from 95.5% on familiar examples to 57.1% on 63 fresh synthetic requests.',
         tracks: ['ai-infra', 'backend'],
         pdf: [],
       },
       {
-        text: 'Implemented a KV-cached multi-turn agent runtime over OpenAI tool schemas with bounded steps, per-tool timeouts, output limits, and JSONL audit transcripts.',
+        text: 'Built a tool-calling runtime with step limits, per-tool timeouts, bounded output and JSONL traces for debugging multi-step runs.',
         tracks: ['ai-infra', 'backend'],
       },
       {
-        text: 'Distilled 99 verified tool traces into a 4B model. Success on 40 held-out file tasks rose from 60% to 95%, but performance fell on tasks outside that domain.',
+        text: 'Fine-tuned a 4B model on 99 tool traces. It solved 38 of 40 file tasks, up from 24, but accuracy on 52 other tasks fell from 59.6% to 42.3%.',
         tracks: ['ai-infra'],
       },
     ],
@@ -238,57 +238,83 @@ const projects: Project[] = [
     tracks: ALL,
     bullets: [
       {
-        text: 'Shipped a native SwiftUI macOS workbench backed by a Rust CLI and SQLite that runs provider-neutral coding agents, persists findings with execution evidence, and drives fix, re-review, and verification-handoff loops.',
+        text: 'Built a Rust CLI and SwiftUI app that run tests against AI-generated changes and store the results alongside review findings.',
         tracks: ALL,
         pdf: ['ai-infra', 'full-stack'],
       },
       {
-        text: 'Built a read-only Rust MCP server with scoped graph/history tools, versioned resources, concurrency limits, secret filtering, bounded responses, and audit history; ~2.2 ms p50 steady queries on a 10K-event fixture.',
+        text: 'Built a read-only MCP server with concurrency limits and audit history. Median query latency was about 2.2 ms on a 10,000-event test dataset.',
         tracks: ['ai-infra', 'backend'],
       },
     ],
   },
   {
-    name: 'Pace',
-    tagline: 'On-device, screen-aware Mac voice agent',
-    stack: 'Swift, MLX, local LLM planners, streaming TTS',
-    href: 'https://github.com/HeyPace/pace',
-    tracks: ['ai-infra'],
+    name: 'Free AI',
+    tagline: 'Model gateway',
+    stack: 'TypeScript, Hono, Cloudflare Workers',
+    href: 'https://github.com/sass-maker/free-ai/blob/main/src/state/health-do.ts',
+    tracks: ['backend', 'ai-infra'],
     bullets: [
       {
-        text: 'Built an 8-step plan-act-observe loop over local planners (OpenAI-compatible servers, MLX, Apple Foundation Models) for screen-grounded click, type, scroll, and keyboard actions.',
-        tracks: ['ai-infra'],
-      },
-      {
-        text: 'Added model prewarming, prompt caching, screen-pixel hashing, and streaming sentence TTS, targeting a sub-500 ms first spoken response.',
-        tracks: ['ai-infra'],
-        pdf: [],
+        text: 'Built a gateway that checks tool and JSON support, temporarily skips unhealthy models and retries failed requests with an eligible alternative.',
+        tracks: ['backend', 'ai-infra'],
+        pdf: ['backend'],
       },
     ],
   },
   {
-    name: 'Stumble',
-    tagline: 'Location-based social app',
-    stack: 'Node.js, PostgreSQL/PostGIS, Redis, Flutter, Docker, AWS',
+    name: 'Knowledge Base',
+    tagline: 'Cited retrieval for agents',
+    stack: 'TypeScript, D1, Vectorize',
+    href: 'https://github.com/sass-maker/knowledge-base/blob/main/cloudflare/worker/src/query.ts',
+    tracks: ['ai-infra'],
+    bullets: [
+      {
+        text: 'Scoped search to each project’s corpus and returned ranked excerpts with citations. Added a check for answer terms missing from the evidence.',
+        tracks: ['ai-infra'],
+        pdf: ['ai-infra'],
+      },
+    ],
+  },
+  {
+    name: 'SWE Interview Prep',
+    tagline: 'Offline edits and recovery',
+    stack: 'React, TypeScript',
+    href: 'https://github.com/Significant-Hobbies/swe-interview-prep/blob/main/src/lib/recordSync.ts',
     tracks: ['backend', 'full-stack'],
     bullets: [
       {
-        text: 'Launched an app for meeting people nearby, with real-time chat, location-based profile filtering, face recognition, Google sign-in, and push notifications.',
+        text: 'Saved pending edits with stable IDs before sending them. Added regression tests for switching exercises and restoring saved code without overwriting new work.',
         tracks: ['backend', 'full-stack'],
         pdf: ['full-stack'],
       },
     ],
   },
   {
-    name: 'Significant Hobbies',
-    tagline: 'Life management app',
-    stack: 'Next.js, Go, PostgreSQL, Tailwind, Docker, AWS',
-    href: 'https://significanthobbies.com',
+    name: 'RolePatch',
+    tagline: 'Résumé editor',
+    stack: 'Next.js, React, Cloudflare Workers',
+    href: 'https://rolepatch.com/',
     tracks: ['full-stack'],
     bullets: [
       {
-        text: 'Launched a personal productivity app for tasks, habits, food logs, journals, and schedules, with custom form validation and preference-based schedule generation.',
+        text: 'Built a guest workflow to tailor a résumé, review the diff, save progress locally and export a document without signing up.',
         tracks: ['full-stack'],
+        pdf: ['full-stack'],
+      },
+    ],
+  },
+  {
+    name: 'High Signal',
+    tagline: 'Python ingestion and failure handling',
+    stack: 'Python',
+    href: 'https://sarthakagrawal.dev/blog/high-signal-generation-failures',
+    tracks: ['backend', 'ai-infra'],
+    bullets: [
+      {
+        text: 'After 391 events produced no drafts, separated generation outages from editorial decisions and classified provider failures for retry.',
+        tracks: ['backend', 'ai-infra'],
+        pdf: [],
       },
     ],
   },
