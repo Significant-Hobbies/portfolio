@@ -218,6 +218,10 @@ test('first product card click uses spare batch capacity only', async () => {
   click(null);
   click(label);
   assert.equal(calls.length, 0);
+  window.appHealth.trackOnNextBatch = true;
+  click(label);
+  window.appHealth.trackOnNextBatch = () => false;
+  click(label);
   window.appHealth.trackOnNextBatch = (name) => {
     calls.push([name]);
     return true;

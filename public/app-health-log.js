@@ -73,8 +73,8 @@
         tracked && tracked.getAttribute("data-app-health-event");
       if (trackedName && window.appHealth) {
         if (trackedName === "project_link_clicked") {
-          if (!projectLinkReported && window.appHealth.trackOnNextBatch) {
-            projectLinkReported = window.appHealth.trackOnNextBatch(trackedName);
+          if (!projectLinkReported && typeof window.appHealth.trackOnNextBatch === "function") {
+            projectLinkReported = window.appHealth.trackOnNextBatch(trackedName) === true;
           }
         } else if (typeof window.appHealth.track === "function") {
           window.appHealth.track(trackedName);
