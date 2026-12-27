@@ -7,6 +7,8 @@ type FinishedBook = {
 
 // Add confirmed finishes at the top. Leave unknown dates and formats unset.
 export const finishedBooks: FinishedBook[] = [
+  { title: 'The Book of Clarity', author: 'Paras Chopra' },
+  { title: 'Big Mushy Happy Lump', author: 'Sarah Andersen' },
   { title: 'A Very Punchable Face', author: 'Colin Jost' },
   { title: 'Atomic Habits', author: 'James Clear' },
   { title: 'Daring Greatly', author: 'Brené Brown' },

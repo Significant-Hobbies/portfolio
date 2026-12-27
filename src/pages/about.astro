@@ -112,8 +112,10 @@ import { education } from '@/data/experience';
       </div>
     </div>
   </section>
+  <!-- Preserve existing bookmarks to the reading log. -->
+  <span id="self" class="block scroll-mt-16" aria-hidden="true"></span>
   <section
-    id="self"
+    id="shelf"
     aria-labelledby="reading-title"
     class="scroll-mt-16 border-t border-line bg-panel/40"
   >
@@ -121,7 +123,7 @@ import { education } from '@/data/experience';
       class="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
     >
       <div>
-        <p class="kicker">// self</p>
+        <p class="kicker">// shelf</p>
         <h2
           id="reading-title"
           class="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl"
