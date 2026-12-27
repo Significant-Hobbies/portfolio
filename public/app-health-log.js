@@ -59,6 +59,7 @@
     },
     true,
   );
+  var projectLinkReported = false;
   document.addEventListener(
     "click",
     function (e) {
@@ -72,10 +73,13 @@
         tracked && tracked.getAttribute("data-app-health-event");
       if (
         trackedName &&
+        !(trackedName === "project_link_clicked" && projectLinkReported) &&
         window.appHealth &&
         typeof window.appHealth.track === "function"
-      )
+      ) {
+        if (trackedName === "project_link_clicked") projectLinkReported = true;
         window.appHealth.track(trackedName);
+      }
       var name = t && t.getAttribute("data-log");
       if (name)
         send(name, {

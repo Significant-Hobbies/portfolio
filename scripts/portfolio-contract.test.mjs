@@ -183,3 +183,42 @@ test('site publishes one canonical, externally corroborated person identity', as
   assert.match(headSource, /sameAs: Object\.values\(site\.profiles\)/);
   assert.match(headSource, /if \(isHome\)/);
 });
+
+test('only product links signal outbound intent, once per document', async () => {
+  const page = await readFile(`${ROOT}/src/pages/projects/index.astro`, 'utf8');
+  const label = 'project_link_clicked';
+  assert.equal(page.split(label).length, 2);
+  assert.match(
+    page,
+    /href=\{product.url\}\s+data-app-health-event="project_link_clicked"/
+  );
+  const calls = [];
+  const handlers = {};
+  const window = { addEventListener() {} };
+  runInNewContext(await readFile(`${ROOT}/public/app-health-log.js`, 'utf8'), {
+    document: {
+      addEventListener(type, handler) {
+        handlers[type] = handler;
+      },
+    },
+    window,
+  });
+  function click(event) {
+    handlers.click({
+      target: {
+        closest(selector) {
+          if (selector !== '[data-app-health-event]' || !event) return null;
+          return { getAttribute: () => event };
+        },
+      },
+    });
+  }
+  click(label);
+  window.appHealth = { track: (...args) => calls.push(args) };
+  click(null);
+  assert.equal(calls.length, 0);
+  click(label);
+  click(label);
+  click('projects_opened');
+  assert.deepEqual(calls, [[label], ['projects_opened']]);
+});
