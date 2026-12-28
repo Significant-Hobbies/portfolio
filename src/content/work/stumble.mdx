@@ -1,0 +1,43 @@
+---
+title: Building nearby discovery for Stumble
+tagline: location search · matching · messaging
+role: Co-Founder & Backend Engineer · Stumble App
+year: '2023–2024'
+summary: >-
+  Two of us built a dating app and tested it in a single residential community. I owned the backend and contributed to the Flutter client.
+stack: ['Node.js', 'TypeScript', 'Redis GEO', 'PostgreSQL', 'Prisma', 'Flutter']
+metrics:
+  - { value: '2', label: 'co-founders' }
+  - { value: 'Top 10%', label: 'YC Winter 2024 applications reviewed' }
+order: 8
+---
+
+## Finding someone nearby
+
+In a location-based dating app, two questions come up every time you open the app.
+Who is nearby? Which of those people should you actually see?
+
+I built the Node.js and TypeScript backend. I used Redis GEO to index locations
+and look up profiles within a radius. That gave us a candidate list. The matching
+logic also had to account for preferences and previous interactions.
+
+## From discovery to a conversation
+
+I used PostgreSQL and Prisma to track profiles, matches, chat threads and blocks.
+I built the messaging and notification APIs, including unread state and the
+ability to unmatch. Later I joined my co-founder on the Flutter client and
+worked on onboarding, photo uploads and the flow for sending a compliment.
+
+## The limits of our beta
+
+We ran a private beta with roughly 50 people in one residential community.
+That gave us a place to test discovery and messaging in close proximity.
+We still had an open question. How would we get enough people in the same
+area to make the app useful when we expanded?
+
+Y Combinator ranked our Winter 2024 application in the top 10% it reviewed.
+We did not join the batch. We stopped before a public launch because we
+could not see a convincing path to growth.
+
+*I worked on Stumble part-time, intermittently, from February 2023 to August 2024.
+AI assisted with this write-up. The engineering work was ours.*
