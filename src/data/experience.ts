@@ -25,8 +25,8 @@ export const experience: Experience[] = [
       'Backend services and reliability infrastructure for a wealth-management platform serving the UAE and Saudi Arabia — financial planning, durable workflows, and the systems they run on.',
     highlights: [
       'Built and own the Go financial-planning backend for the UAE and Saudi markets, including its projection, recommendation, and data-import engines.',
-      'Built the retirement and goal projection engine, validated against 68 rolling 30-year S&P 500 periods to within 2% of an independent simulation.',
-      'Migrated critical workflows to Temporal, eliminating 90% of unexpected failures and freeing roughly 3 engineering hours every day.',
+      'Led Polaris recommendations from design through development. The detail pages became our leading source of advisor bookings.',
+      'Moved transaction processing to Temporal so workflows could resume after pod restarts and we could trace recurring timeouts.',
       'Migrated the web app from MUI to Tailwind and built responsive React components.',
     ],
     stack: ['Go', 'MySQL', 'Temporal', 'React', 'Tailwind'],
@@ -39,11 +39,11 @@ export const experience: Experience[] = [
     summary:
       'Backend and data infrastructure for a fast-growing fintech social product — real-time market data, personalized feeds, and the AI systems layered on top.',
     highlights: [
-      'Built a real-time stock-data pipeline with Go, Kafka and Protocol Buffers — supporting DAU growth from 15k to 200k in 14 weeks.',
-      'Shipped vector-powered personalized feeds using BERT embeddings, GPT and Milvus, lifting home-feed engagement by 40%.',
-      'Built RAG chatbots on OpenAI APIs; the moderation bot cut human intervention in support queries by 90%.',
-      'Cut session-refresh DB calls by 92% with queue-based batching and granular session controls; used Redis for O(1) unread-news counts and to cut HTML build+load from 600ms to 60ms.',
-      'Integrated the Razorpay payment gateway, opening a new revenue stream and contributing to a 50% increase in overall revenue.',
+      'Built a real-time stock-data pipeline with Go, Kafka and Protocol Buffers — as the platform grew from about 15K to 200K daily users.',
+      'When personalized ranking failed to increase feed swipes, we moved recommendations to post detail pages. Visits to those pages rose 2.4×.',
+      'Built a retrieval-augmented moderation bot that reduced queries reaching humans by 90–95%.',
+      'Batched session refreshes and used Redis for unread counts and HTML caching.',
+      'Helped migrate services from Python to Node.js and integrated Razorpay payments.',
       'Designed real-time stock ticks over Socket.io with room-based, in-memory and Redis-backed subscription modes.',
     ],
     stack: [
@@ -55,6 +55,19 @@ export const experience: Experience[] = [
       'ClickHouse',
       'BigQuery',
     ],
+  },
+  {
+    role: 'Co-Founder & Backend Engineer (part-time)',
+    company: 'Stumble App',
+    companyUrl: 'https://www.linkedin.com/company/stumble-app/',
+    period: 'Feb 2023 — Aug 2024',
+    summary:
+      'My co-founder and I built a location-based dating app and ran a private beta in one residence. I worked on it intermittently alongside my job.',
+    highlights: [
+      'I built the backend. Redis GEO found nearby profiles, and PostgreSQL stored matches and conversations. I also worked on Flutter onboarding, photo uploads and compliments.',
+      'Y Combinator ranked our Winter 2024 application in the top 10% of applications reviewed.',
+    ],
+    stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis GEO', 'Flutter'],
   },
 ];
 

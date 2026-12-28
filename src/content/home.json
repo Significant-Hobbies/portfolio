@@ -162,7 +162,7 @@
           "image": "/og.png",
           "alt": "Sarthak Agrawal portfolio social card",
           "label": "Vector-Powered Personalized Feeds",
-          "title": "A home feed that actually learns what you like. Content gets embedded with BERT, ranked by similarity in Milvus, and the user vector keeps updating from live events. Engagement went up 40%.",
+          "title": "Personalized ranking left feed swipes flat. We moved recommendations to post detail pages, where visits rose 2.4×.",
           "href": "/work/vector-feeds"
         },
         {
@@ -183,7 +183,7 @@
           "image": "/og.png",
           "alt": "Sarthak Agrawal portfolio social card",
           "label": "Durable Financial Workflows",
-          "title": "Financial planning can't run on workflows that quietly break. Moving them to Temporal killed 90% of the random failures and gave the team back about three hours a day.",
+          "title": "How we used Temporal to resume transactions after pod restarts and investigate recurring timeouts.",
           "href": "/work/durable-workflows"
         }
       ]
