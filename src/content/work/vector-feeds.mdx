@@ -1,15 +1,13 @@
 ---
-title: Vector-Powered Personalized Feeds
+title: Where personalized recommendations worked at FrontPage
 tagline: embeddings · vector search · ranking
 role: Software Engineer · Front.Page
 year: '2024'
 summary: >-
-  A home feed that actually learns what you like. Content gets embedded with
-  BERT, ranked by similarity in Milvus, and the user vector keeps updating from
-  live events. Engagement went up 40%.
+  Personalized ranking did not increase home-feed swipes. We reused the ranking system for related posts on detail pages. Visits to those pages rose 2.4×.
 stack: ['Go', 'Milvus', 'BERT', 'OpenAI / GPT', 'BigQuery']
 metrics:
-  - { value: '+40%', label: 'home-feed engagement' }
+  - { value: '2.4×', label: 'post detail page visits' }
   - { value: 'Real-time', label: 'user vectors' }
   - { value: 'Milvus', label: 'ANN vector search' }
 featured: true
@@ -57,9 +55,12 @@ Putting embeddings in a purpose-built vector database, rather than bolting
 similarity onto the primary store, kept ranking latency low enough to compute the
 feed at request time.
 
-## Outcome
+## What changed after the experiment
 
-Home-feed engagement rose **40%**. More importantly, the system improved on its
-own as users used it — the architecture, not a one-off model, was the product.
-It is the clearest example of what I mean by *AI infrastructure*: the model is a
-component; the pipeline around it is the engineering.
+We rolled the personalized feed out to 10% of users. Swipes did not increase.
+On a post detail page, a reader had already picked a topic. We used that post
+as the starting point for recommending what to read next.
+
+After we moved recommendations there, visits to post detail pages rose **2.4×**.
+We measured page visits. That figure says nothing about how many unique readers
+we reached or how often they swiped the home feed.
