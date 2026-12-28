@@ -40,7 +40,7 @@ export const experience: Experience[] = [
       'Backend and data infrastructure for a fast-growing fintech social product — real-time market data, personalized feeds, and the AI systems layered on top.',
     highlights: [
       'Built a real-time stock-data pipeline with Go, Kafka and Protocol Buffers — supporting DAU growth from 15k to 200k in 14 weeks.',
-      'Shipped vector-powered personalized feeds using BERT embeddings, GPT and Milvus, lifting home-feed engagement by 40%.',
+      'When personalized ranking failed to increase feed swipes, we moved recommendations to post detail pages. Visits to those pages rose 2.4×.',
       'Built RAG chatbots on OpenAI APIs; the moderation bot cut human intervention in support queries by 90%.',
       'Cut session-refresh DB calls by 92% with queue-based batching and granular session controls; used Redis for O(1) unread-news counts and to cut HTML build+load from 600ms to 60ms.',
       'Integrated the Razorpay payment gateway, opening a new revenue stream and contributing to a 50% increase in overall revenue.',
@@ -55,6 +55,18 @@ export const experience: Experience[] = [
       'ClickHouse',
       'BigQuery',
     ],
+  },
+  {
+    role: 'Co-Founder & Backend Engineer (part-time)',
+    company: 'Stumble App',
+    companyUrl: 'https://www.linkedin.com/company/stumble-app/',
+    period: 'Feb 2023 — Aug 2024',
+    summary: 'My co-founder and I built a location-based dating app and ran a private beta in one residence. I worked on it intermittently alongside my job.',
+    highlights: [
+      'I built the backend. Redis GEO found nearby profiles, and PostgreSQL stored matches and conversations. I also worked on Flutter onboarding, photo uploads and compliments.',
+      'Y Combinator ranked our Winter 2024 application in the top 10% of applications reviewed.',
+    ],
+    stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis GEO', 'Flutter'],
   },
 ];
 
