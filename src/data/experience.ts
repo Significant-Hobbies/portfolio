@@ -61,7 +61,8 @@ export const experience: Experience[] = [
     company: 'Stumble App',
     companyUrl: 'https://www.linkedin.com/company/stumble-app/',
     period: 'Feb 2023 — Aug 2024',
-    summary: 'My co-founder and I built a location-based dating app and ran a private beta in one residence. I worked on it intermittently alongside my job.',
+    summary:
+      'My co-founder and I built a location-based dating app and ran a private beta in one residence. I worked on it intermittently alongside my job.',
     highlights: [
       'I built the backend. Redis GEO found nearby profiles, and PostgreSQL stored matches and conversations. I also worked on Flutter onboarding, photo uploads and compliments.',
       'Y Combinator ranked our Winter 2024 application in the top 10% of applications reviewed.',
