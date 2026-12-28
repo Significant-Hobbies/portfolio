@@ -46,7 +46,7 @@ export const resumeTrackMeta: Record<
     pdfPath: '/resume-backend.pdf',
     pdfFileName: 'Sarthak_Agrawal_Resume_Backend.pdf',
     summary:
-      'Backend engineer with 4+ years building Go and Node.js services. I own the financial planning backend at Vault Wealth. At FrontPage, I built the market data pipeline as the platform grew from 15K to 200K daily users in 14 weeks.',
+      'Backend engineer with 4+ years building Go and Node.js services. I own the financial planning backend at Vault Wealth. At FrontPage, I built the market data pipeline as the platform grew from 15K to 200K daily users.',
   },
   'full-stack': {
     label: 'Full stack',
@@ -96,7 +96,7 @@ const experience: Experience[] = [
         tracks: ALL,
       },
       {
-        text: 'Compared projections before and after code changes and tested 50,000 simulated scenarios. These checks caught a bug that counted retirement savings twice.',
+        text: 'We generated roughly 50,000 financial profiles, used an AI agent to flag suspicious projections and added regression tests for confirmed errors.',
         tracks: ['ai-infra', 'backend'],
       },
       {
@@ -120,7 +120,7 @@ const experience: Experience[] = [
         pdf: [],
       },
       {
-        text: 'Migrated critical workflows to Temporal, eliminating 90% of unexpected failures and freeing about 3 engineering hours per day.',
+        text: 'Moved transaction processing to Temporal so workflows could resume after pod restarts and we could trace recurring timeouts.',
         tracks: ALL,
       },
       {
@@ -153,7 +153,7 @@ const experience: Experience[] = [
         tracks: ALL,
       },
       {
-        text: 'Ranked posts using BERT embeddings and Milvus, updating user preferences from live events. Home-feed engagement rose 40%.',
+        text: 'When personalized ranking failed to increase feed swipes, we moved recommendations to post detail pages. Visits to those pages rose 2.4×.',
         tracks: ALL,
         pdf: ALL,
       },
@@ -194,6 +194,24 @@ const experience: Experience[] = [
       {
         text: 'Integrated Razorpay payments in Node.js.',
         tracks: ['backend', 'full-stack'],
+      },
+    ],
+  },
+  {
+    role: 'Co-Founder & Backend Engineer',
+    company: 'Stumble App',
+    note: 'Part-time, intermittent',
+    period: 'Feb 2023 — Aug 2024',
+    bullets: [
+      {
+        text: 'Built the Node.js and TypeScript backend for a private dating app beta, using Redis GEO for nearby discovery and PostgreSQL for matches and chat.',
+        tracks: ALL,
+        pdf: ALL,
+      },
+      {
+        text: 'Contributed to Flutter onboarding and photo uploads. Our YC Winter 2024 application ranked in the top 10% reviewed.',
+        tracks: ALL,
+        pdf: [],
       },
     ],
   },
