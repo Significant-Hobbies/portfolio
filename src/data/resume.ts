@@ -1,5 +1,5 @@
 /**
- * Full résumé content — the single source of truth for the /resume pages,
+ * Public snapshot of the RolePatch master for the /resume pages,
  * their markdown agent surfaces, and the PDFs generated at build time
  * (src/lib/resume-pdf.ts). This is more detailed than `experience.ts`,
  * which is trimmed for the marketing pages.
@@ -32,12 +32,12 @@ export const resumeTrackMeta: Record<
 > = {
   'ai-infra': {
     label: 'AI infra',
-    headline: 'Backend & AI Infrastructure Engineer',
+    headline: 'Backend & Applied AI Engineer',
     path: site.resumeUrl,
     pdfPath: site.resumePdf,
     pdfFileName: 'Sarthak_Agrawal_Resume_AI_Infra.pdf',
     summary:
-      'Applied AI and backend engineer with 4+ years in fintech. I built a moderation agent and personalized feed at FrontPage. At Vault Wealth, I own the Go backend for Polaris and use language models to extract bank transactions for verification in Go.',
+      'Backend and applied AI engineer with 4+ years in fintech. I own the Go backend for Polaris at Vault Wealth and built its internal advisor assistant. At FrontPage, I built a moderation agent and real-time market data systems.',
   },
   backend: {
     label: 'Backend',
@@ -83,11 +83,11 @@ const experience: Experience[] = [
     period: 'Feb 2025 — Present',
     bullets: [
       {
-        text: 'Own the Go APIs, scheduled jobs and projection engine for Polaris, Vault’s financial planning product.',
+        text: 'Own the Go backend for Polaris, including APIs, scheduled jobs and financial projections.',
         tracks: ALL,
       },
       {
-        text: 'Built the retirement and goal projection engine, validated against 68 rolling 30-year S&P 500 periods (1928–2024) to within 2% of an independently written simulation; merged three diverging engine versions into one.',
+        text: 'Validated retirement projections against an independent simulation across 68 rolling 30-year periods.',
         tracks: ALL,
         pdf: ['ai-infra', 'backend'],
       },
@@ -96,13 +96,18 @@ const experience: Experience[] = [
         tracks: ALL,
       },
       {
-        text: 'We generated roughly 50,000 financial profiles, used an AI agent to flag suspicious projections and added regression tests for confirmed errors.',
+        text: 'Added plan replay and accounting checks that caught a seven-figure double count in a retirement projection.',
         tracks: ['ai-infra', 'backend'],
       },
       {
-        text: 'Replaced random-return simulations with replays of real market crises (1929, 1973, the dot-com crash, 2008) across 7 asset classes using 1928–2025 data, exposing that the old model overstated diversification and nearly halving worst-case cushions once modelled correctly.',
+        text: 'Compared historical market crises across seven asset classes to test diversification assumptions.',
         tracks: ['ai-infra', 'backend'],
         pdf: [],
+      },
+      {
+        text: 'Built Vera’s internal Slack assistant with retrieval, client data tools and human escalation. Evaluated financial summaries with advisors.',
+        tracks: ALL,
+        pdf: ['ai-infra', 'full-stack'],
       },
       {
         text: 'Integrated Lean open banking for the UAE and Saudi Arabia with signed webhooks and Temporal sync jobs, and built an in-house transaction-categorization pipeline for accurate spending analysis.',
@@ -120,8 +125,9 @@ const experience: Experience[] = [
         pdf: [],
       },
       {
-        text: 'Moved transaction processing to Temporal so workflows could resume after pod restarts and we could trace recurring timeouts.',
+        text: 'Moved transaction processing to Temporal to resume work after restarts and trace timeouts.',
         tracks: ALL,
+        pdf: ['backend'],
       },
       {
         text: 'Cut end-to-end release testing from about 80 minutes to 7 by fixing 48 failing tests and bringing all 315 to green.',
@@ -140,16 +146,16 @@ const experience: Experience[] = [
   },
   {
     role: 'Software Engineer',
-    company: 'Front.Page',
+    company: 'FrontPage',
     note: 'YC S’21',
     period: 'Jan 2022 — Jan 2025',
     bullets: [
       {
-        text: 'Built a Go and Kafka pipeline that preserved market ticks for replay while Socket.IO delivered live prices to subscribed clients.',
+        text: 'Built a Go and Kafka pipeline for live prices and replay as FrontPage grew from 15K to 200K daily users.',
         tracks: ALL,
       },
       {
-        text: 'Built a retrieval-augmented moderation agent that checked replies against policy and escalated unresolved cases. Human intervention in support queries fell 90%.',
+        text: 'Built a moderation agent with retrieval and reranking. On a busy day, about 300–400 of 8,000 queries reached moderators.',
         tracks: ALL,
       },
       {
@@ -158,12 +164,12 @@ const experience: Experience[] = [
         pdf: ALL,
       },
       {
-        text: 'Added queue-based batching and granular session controls, reducing session-refresh database calls by 92%.',
+        text: 'Batched session refreshes and split Redis session state to reduce database reads.',
         tracks: ALL,
         pdf: ['backend'],
       },
       {
-        text: 'Cut HTML build and load time from 600 ms to 60 ms with Redis caching, improving SEO performance.',
+        text: 'Cached rendered HTML in Redis to speed up page loads.',
         tracks: ALL,
         pdf: [],
       },
@@ -173,7 +179,7 @@ const experience: Experience[] = [
         pdf: [],
       },
       {
-        text: 'Launched a Hot News feed with read/unread and last-visit tracking, aggregating events through RudderStack and ClickHouse; tripled average news scroll count in 3 weeks.',
+        text: 'Launched a news feed with read history and last-visit tracking using RudderStack and ClickHouse.',
         tracks: ALL,
         pdf: [],
       },
@@ -187,7 +193,7 @@ const experience: Experience[] = [
         tracks: ALL,
       },
       {
-        text: 'Implemented FCM topic-based notifications, reducing delivery time by 90% and increasing delivery rate by 30%.',
+        text: 'Moved notification delivery to Firebase topics to avoid sending device tokens in batches.',
         tracks: ['backend', 'full-stack'],
         pdf: ['full-stack'],
       },
@@ -198,13 +204,13 @@ const experience: Experience[] = [
     ],
   },
   {
-    role: 'Co-Founder & Backend Engineer',
+    role: 'Co-Founder & CTO',
     company: 'Stumble App',
     note: 'Part-time, intermittent',
     period: 'Feb 2023 — Aug 2024',
     bullets: [
       {
-        text: 'Built the Node.js and TypeScript backend for a private dating app beta, using Redis GEO for nearby discovery and PostgreSQL for matches and chat.',
+        text: 'Led engineering for a private beta with about 50 users. Built discovery and chat with Node.js, Redis GEO and PostgreSQL.',
         tracks: ALL,
         pdf: ALL,
       },
