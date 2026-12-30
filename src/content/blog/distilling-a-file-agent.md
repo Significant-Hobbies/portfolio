@@ -8,31 +8,46 @@ draft: false
 
 *Engineering credit · Sarthak Agrawal, PostTrainLLM. AI-assisted implementation and model-generated training traces.*
 
-The strongest argument against deploying my fine-tuned model was a set of tasks I never trained it to do.
+My 4B model finished 38 of 40 file tasks after fine-tuning. The prompted baseline had finished 24. Then I gave it tasks outside the file system and watched it lose nine completions against the stock model.
 
-I was working on a local agent that needed to inspect files, navigate directories and finish a request in several tool calls. A model could choose the right first tool, get the result it needed, then call the same tool again. To teach it when to move on and when to stop, I trained on complete interactions.
+I would use the specialist for file operations. I would keep the general model available for everything else. The interesting part was working out what the smaller model had actually learned.
 
-## What went into the model
+## The last message in the training example
 
-I ran a teacher model on 100 tasks and kept the 99 trajectories that passed the checker. Each trajectory included the tool calls and their results. I rendered those interactions in the student model’s chat format, then fine-tuned Qwen3-4B with LoRA on Apple silicon.
+A file agent can call the right tool, get the right result and still fail the task by calling the tool again. I wanted it to learn when it was finished.
 
-Before training, I tried a cheaper intervention. A short planning prompt told the model to proceed one step at a time, avoid repeating successful calls and stop when finished. That became the baseline for measuring what training added.
+For the first run, I generated trajectories with a teacher model on 100 tasks and kept the 99 that passed the checker. I rendered the interactions in Qwen3-4B’s chat format and fine-tuned it with LoRA on Apple silicon.
 
-On **40 held-out file tasks**, the prompted model completed 24. After distillation it completed 38. On a smaller set of 12 hard cases it got all 12. The larger set tells a more useful story because it still contains two failures.
+Later, after the original traces were lost, we rebuilt training examples by executing the reference actions. The reconstructed examples looked complete if you only checked the tool calls. They were missing one thing the teacher supplied naturally.
 
-## The test that changed my recommendation
+Consider this illustrative trace.
 
-For a general assistant, file operations are only one way to use tools. I compared the stock and distilled models with the same generic prompt on 52 held-out tasks covering trading, vehicle controls and travel. None of those domains appeared in the file training data.
+| Turn | What the agent sees or does |
+| --- | --- |
+| User | Create a folder called reports. |
+| Assistant | Calls the folder creation tool. |
+| Tool | Confirms that reports exists. |
+| Assistant | Confirms completion with no further tool call. |
 
-- **Stock model** — 31 of 52 completed, or 59.6%.
-- **File specialist** — 22 of 52 completed, or 42.3%.
+Dropping the last row leaves the model without an example of how to respond to success. In the reconstruction, the model kept calling tools. Including a final assistant message with no tool calls restored the 95% file-task result.
 
-The specialist lost nine tasks on that comparison. The file test used a planning-prompt baseline and the broader test used a stock baseline. Combining those scores into a single improvement figure would conceal both the change in task mix and the change in baseline.
+## Two comparisons, two baselines
 
-## Where I would use it
+For file operations, I first tried a planning prompt that told the model to proceed one step at a time, avoid repeating successful calls and stop when done. For the other domains, both models got the same generic prompt.
 
-I would consider this model for a file-only tool and keep the general model available for other requests. That introduces a new failure mode. A router that sends an unfamiliar request to the specialist can spend the gain before the first tool call.
+| Held-out tasks | Baseline | File specialist |
+| --- | --- | --- |
+| File operations | 24/40 with planning prompt (60%) | 38/40 (95%) |
+| Trading, vehicle controls and travel | 31/52 stock (59.6%) | 22/52 (42.3%) |
 
-The next experiment I would run is a mixed-domain test of the whole system, including routing. I would record the chosen model, the tool trace and the final state for each task. That would tell me whether specialization still pays once the router has to make the decision.
+Adding the two rows would make the specialist look five tasks better overall. That number would depend on the test mix and the two different baselines. It would tell me very little about the assistant people would actually use.
+
+## The experiment I would run before routing requests
+
+I would compare the stock model with a routed system on the same mixed set of requests, then run a third version where the correct domain is supplied in advance. That last run would show how much the router itself costs.
+
+For each request I would record the chosen model, the calls it made, the final state and whether it stopped after success. I would inspect a failure where the right specialist was chosen separately from one where a general request was sent to the wrong model.
+
+The benchmark gave me a reason to try specialization. The routed system still has to earn its place.
 
 [Inspect the training recipe and score tables](https://github.com/PostTrainLLM/posttrainllm/blob/main/docs/learn/tool-calling-frontier-parity.md) · [Explore the transformer implementation](/work/posttrainllm) · [Read the router evaluation](/blog/router-holdout-shift)
