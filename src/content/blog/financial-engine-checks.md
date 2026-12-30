@@ -30,7 +30,7 @@ This is an illustration of a conservation check. The actual client scenario and 
 
 I added a pre-merge comparison that ran the proposed engine against copies of existing planning scenarios and compared its outputs with production. That catches combinations of inputs a developer may never think to put in a fixture. When the result moves, the reviewer needs to explain why.
 
-Replay has an obvious blind spot. If both versions count the same balance twice, their outputs agree. So I also added **50,000 randomized cases** to test whether the calculations created or lost money. Once a case includes returns, contributions, spending or fees, the check has to account for those flows explicitly.
+Replay has an obvious blind spot. If both versions count the same balance twice, their outputs agree. I generated combinations of early retirement, different goal dates and delayed education expenses. An agent reviewed individual plans for plausibility. Separately, I added accounting checks to detect money created or lost in the calculation. Once a case includes returns, contributions, spending or fees, the check has to account for those flows explicitly.
 
 For the example above, the expected change in total assets is zero. In a more complicated plan, the useful quantity is the difference left over after accounting for every legitimate change.
 
