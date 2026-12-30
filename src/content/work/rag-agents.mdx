@@ -1,60 +1,33 @@
 ---
-title: RAG Agents for Support & Learning
-tagline: retrieval · openai · moderation
-role: Software Engineer · Front.Page
+title: When a moderation agent needs a human
+tagline: retrieval · reranking · escalation
+role: Software Engineer · FrontPage
 year: '2024'
 summary: >-
-  A set of RAG chatbots — support, learning, assistant — built on OpenAI APIs
-  and grounded in real product docs, plus a moderation bot that cut human
-  intervention in support queries by 90%.
+  How we used retrieval, reranking and a final question check to decide when to involve a moderator.
 stack: ['Node.js', 'OpenAI APIs', 'RAG', 'Vector retrieval']
 metrics:
-  - { value: '-90%', label: 'human support interventions' }
-  - { value: '3', label: 'agent surfaces' }
-  - { value: 'Grounded', label: 'retrieval-backed answers' }
+  - { value: '3', label: 'passages on a routine request' }
+  - { value: '10', label: 'candidates for reranking' }
+  - { value: '4th', label: 'message triggers a handoff check' }
 featured: true
 order: 3
 ---
 
-## The problem
+## The wrong paragraph
 
-A raw LLM is confidently wrong about your product. It has never seen your docs,
-your edge cases, or last week's feature — so a support bot built on prompting
-alone either hallucinates or hedges, and both erode trust.
+At FrontPage, moderators were struggling to keep up with thousands of daily questions. I built a moderation agent, with help from a teammate on how to split our knowledge base into useful passages.
 
-The goal was a set of assistants that were genuinely *useful*: a support agent, a
-learning agent and a general assistant, each answering from what was actually
-true about the product rather than what the model guessed.
+One recurring failure was easy to spot in a conversation. The bot gave a plausible answer to a different question because it had retrieved the wrong paragraph.
 
-## Architecture
+## Spending more time on a difficult question
 
-Every agent follows the same retrieval-augmented shape:
+On a routine message, the agent retrieved three passages. If the user was still asking on the third message, we retrieved ten candidates and made a separate call to rerank them. That cost time, but gave the model another chance to find the right policy before a handoff.
 
-- **Knowledge retrieval** — the relevant product knowledge for a question is
-  retrieved first, so the model answers *from* sources instead of from memory.
-- **Grounded generation** — OpenAI APIs generate the response over retrieved
-  context, which keeps answers specific and current and makes them auditable.
-- **Three surfaces, one core** — support, learning and assistant agents share
-  the same retrieval-and-generation core, differing in their knowledge scope and
-  tone rather than being three separate builds.
-- **A moderation agent** — a dedicated agent triages incoming support queries,
-  resolving the routine ones and escalating only what genuinely needs a human.
+On the fourth message within a short window, we checked whether the person was still asking for help. A simple “thank you” had been bringing moderators into conversations that were already finished.
 
-## Engineering decisions
+## What we measured
 
-The principle throughout: **retrieval is not optional.** Grounding every answer
-in retrieved knowledge is what separates an assistant people rely on from a demo
-that embarrasses you in week two. It also made the system improvable — better
-answers came from better knowledge, not from prompt-wrangling.
+On a busy day with roughly 8,000 queries, about 300–400 reached a human. Those are approximate workload counts. We reviewed samples and watched for repeated messages, but a person could ask several unrelated questions or leave after an unhelpful answer.
 
-Framing the moderation bot as a triage layer, not a replacement, was the other
-key call. It handled the bulk of routine load and *escalated* the rest, so the
-failure mode was "a human looks at it", never "a user gets a wrong answer with
-confidence".
-
-## Outcome
-
-The moderation bot cut human intervention in support queries by **90%**. The
-team spent its time on the hard, genuinely novel tickets while the routine
-majority resolved themselves — and because every answer was retrieval-backed, the bots got better
-simply by keeping the knowledge base current.
+I would now label a sample of conversations that ended without escalation and compare answer quality and latency with reranking enabled on the first turn. That would show whether making users wait for a third attempt was worth the savings.
