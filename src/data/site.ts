@@ -41,7 +41,7 @@ export const site = {
     'sass-maker',
   ],
   /** Availability badge in the nav. Set to null to hide. */
-  availability: 'India · Open to remote work',
+  availability: 'India',
 } as const;
 
 /** Primary nav + command-palette destinations. */
