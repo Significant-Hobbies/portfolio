@@ -108,7 +108,7 @@
   "hero": {
     "eyebrow": "Sarthak Agrawal · Backend & Applied AI Engineer",
     "title": "I build *financial software* and AI agents.",
-    "lede": "I own the Go backend for financial planning at Vault and shipped its web app in English and Arabic. At FrontPage, I built live market data systems as daily users grew from 15K to 200K in 14 weeks.",
+    "lede": "At Vault Wealth, I built the recommendation engine behind our leading source of advisor bookings. At FrontPage, I built real-time market data systems as daily users grew from 15,000 to 200,000.",
     "primary": {
       "label": "see what I’m building",
       "href": "#focus"
@@ -175,8 +175,8 @@
         {
           "image": "/og.png",
           "alt": "Sarthak Agrawal portfolio social card",
-          "label": "RAG Agents for Support & Learning",
-          "title": "A set of RAG chatbots — support, learning, assistant — built on OpenAI APIs and grounded in real product docs, plus a moderation bot that cut human intervention in support queries by 90%.",
+          "label": "When a moderation agent needs a human",
+          "title": "How we used retrieval, reranking and a final question check to decide when to involve a moderator.",
           "href": "/work/rag-agents"
         },
         {

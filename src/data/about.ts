@@ -1,45 +1,32 @@
-import { site } from './site';
-
 export type AboutPart = { text: string; emphasis?: boolean; href?: string };
 export const aboutParagraphs: AboutPart[][] = [
   [
-    { text: `I'm ${site.name}, an ` },
-    { text: site.role.toLowerCase(), emphasis: true },
-    {
-      text: ` based in ${site.location}. I work on the layer most people never see — the backend services, data pipelines and infrastructure that decide whether a product is fast, reliable and affordable to run.`,
-    },
-  ],
-  [
-    { text: 'I spent three years at ' },
-    { text: 'Front.Page', emphasis: true },
-    {
-      text: " (YC S'21), where the backend had to grow up fast: I built a real-time market-data pipeline on Go and Kafka that helped carry daily actives from ",
-    },
-    { text: '15k to 200k in 14 weeks', emphasis: true },
-    { text: '. From there the work moved into ' },
-    { text: 'AI infrastructure', emphasis: true },
-    {
-      text: ' — vector-powered personalized feeds with BERT embeddings and Milvus, and a family of RAG agents whose moderation bot cut human intervention in support queries by 90%.',
-    },
-  ],
-  [
-    { text: "Today I'm at " },
+    { text: 'I build financial software and AI agents at ' },
     { text: 'Vault Wealth', emphasis: true },
     {
-      text: ' (Peak XV-backed), building financial-planning services and the durable, Temporal-backed workflows underneath them — because in wealth management, a workflow that fails halfway is worse than one that never ran.',
+      text: '. I own the Go backend for Polaris. Its recommendation pages became our leading source of advisor bookings. I also built Vera, our internal Slack assistant for advisors.',
     },
   ],
   [
+    { text: 'At ' },
+    { text: 'FrontPage', emphasis: true },
     {
-      text: 'I care most about the unglamorous things: the timeout, the retry, the backpressure, the migration that has to run while the system stays up. Good infrastructure is mostly the failure modes you handled before anyone noticed.',
+      text: ', I built market data systems as daily users grew from 15,000 to 200,000. I also built the moderation agent and personalized ranking. When home-feed swipes stayed flat, we moved recommendations to post-detail pages. Visits rose 2.4×.',
     },
   ],
   [
+    { text: 'I was Co-Founder & CTO of ' },
+    { text: 'Stumble', href: '/work/stumble' },
     {
-      text: 'Outside the day job I build constantly — developer tools, full-stack apps, a few games — and most of it is open source on ',
+      text: ', a part-time venture we took to private beta with about 50 people.',
     },
-    { text: 'my projects page', href: '/projects' },
-    { text: '.' },
+  ],
+  [
+    { text: 'My ' },
+    { text: 'independent projects', href: '/projects' },
+    {
+      text: ' explore what happens when AI agents use tools, make mistakes or encounter unfamiliar tasks. AI agents help me maintain this site.',
+    },
   ],
 ];
 

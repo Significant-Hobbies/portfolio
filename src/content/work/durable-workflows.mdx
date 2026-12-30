@@ -4,58 +4,22 @@ tagline: temporal · reliability · go
 role: Software Engineer · Vault Wealth
 year: '2025'
 summary: >-
-  Financial planning can't run on workflows that quietly break. Moving them to
-  Temporal killed 90% of the random failures and gave the team back about three
-  hours a day.
+  How we used Temporal to resume transactions after pod restarts and investigate recurring timeouts.
 stack: ['Go', 'Temporal', 'MySQL']
 metrics:
-  - { value: '-90%', label: 'unexpected failures' }
-  - { value: '~3 hrs/day', label: 'engineering time recovered' }
-  - { value: 'Durable', label: 'execution guarantees' }
-featured: true
+  - { value: 'Go', label: 'workflow logic' }
+  - { value: 'Temporal', label: 'durable execution' }
 order: 4
 ---
 
-## The problem
+## A restart in the middle of a sync
 
-In wealth management, a workflow that fails halfway is worse than one that never
-ran. A multi-step financial planning process — pulling data, running
-calculations, writing results — that dies in the middle leaves the system in a
-state nobody designed.
+At Vault Wealth, a bank sync could outlive the process that started it. When a request timed out, the team needed to know which steps had finished and where processing could safely resume.
 
-The old workflows failed in exactly those ways: unexpectedly, partially, and
-often enough that engineers were spending hours every day diagnosing and
-manually replaying them. That is not a bug backlog — it is a missing
-infrastructure layer.
+I moved transaction processing to Temporal. The Go workflow describes the sequence of steps. Activities perform external operations, and the workflow history records progress across worker restarts.
 
-## Architecture
+## What changed for the team
 
-The fix was to stop treating durability as something each workflow re-invents:
+When a timeout recurred, we could inspect the history of that run and see which activity was retrying. A restarted worker could continue from recorded progress instead of relying on a sleeping process to wake up.
 
-- **Temporal** — workflows were migrated onto Temporal, which makes execution
-  *durable*: progress is persisted step by step, so a crash or restart resumes
-  from where it stopped instead of starting over or stalling.
-- **Go workflow logic** — the planning logic itself runs as Go, with the
-  unreliable parts (network calls, external dependencies) expressed as Temporal
-  activities that retry on well-defined policies.
-- **Financial Planning Service** — alongside the migration, the planning service
-  itself was built in Go and MySQL, including the proprietary logic that
-  computes each client's financial health score.
-
-## Engineering decisions
-
-The core decision was to make **reliability a property of the platform, not of
-each developer's diligence.** Asking every workflow to handle its own retries,
-idempotency and partial-failure recovery guarantees inconsistency. Temporal moves
-those guarantees underneath the business logic, where they are uniform and hard
-to get wrong.
-
-The payoff is also operational: a durable workflow that hits a transient error
-recovers itself. There is simply less for a human to be paged about.
-
-## Outcome
-
-Unexpected failures dropped **90%**, and the engineering time previously lost to
-diagnosing and replaying broken runs — about **three hours a day** — went back
-into building. The financial workflows stopped being a thing the team worried
-about and became a thing the team trusted.
+Durability still leaves a design question. If an external service completes a write but the response never arrives, retrying the activity could repeat the write. I treat that as a separate concern when reviewing integration changes.

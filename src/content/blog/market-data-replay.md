@@ -36,7 +36,7 @@ For a heavily watched instrument, one inbound tick can turn into many outbound w
 
 ## What the growth number tells you
 
-FrontPage grew from **15,000 to 200,000 daily active users in 14 weeks** while I worked on this infrastructure. Daily users describe the product’s growth. To size the pipeline I would want peak concurrent connections, subscriptions per instrument, consumer lag and the age of the price on the screen.
+FrontPage grew from **15,000 to 200,000 daily active users** while I worked on this infrastructure. Daily users describe the product’s growth. To size the pipeline I would want peak concurrent connections, subscriptions per instrument, consumer lag and the age of the price on the screen.
 
 The first test I would run today is to pause a consumer, send a short burst and resume it. I would check the final displayed price and the replay sequence separately. The example above shows exactly how one check can pass while the other fails.
 

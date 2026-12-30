@@ -9,53 +9,27 @@ summary: >-
   and it held up while daily users went from 15k to 200k.
 stack: ['Go', 'Kafka', 'Protocol Buffers', 'Socket.io', 'Redis']
 metrics:
-  - { value: '15k → 200k', label: 'DAU in 14 weeks' }
-  - { value: '600 → 60ms', label: 'page build + load' }
-  - { value: '92%', label: 'fewer session DB calls' }
+  - { value: '15K → 200K', label: 'platform daily users' }
+  - { value: 'Kafka', label: 'tick replay' }
+  - { value: 'Socket.IO', label: 'live updates' }
 featured: true
 order: 2
 ---
 
-## The problem
+## Live prices and market replay
 
-Market data is unforgiving infrastructure: it arrives continuously, it is only
-valuable while it is fresh, and the number of clients waiting for it was growing
-fast. Over fourteen weeks daily actives went from 15k to 200k — a **13×** jump —
-and the data path had to absorb that without the user ever seeing stale prices.
+A price moves from 100 to 101 and back to 100. A trader who opens the app at the end wants to see 100. A replay that skips 101 has lost information.
 
-The hard part is not ingesting the data. It is fanning it out to a moving target
-of connected clients, cheaply enough that scale does not become a cost crisis.
+I built Go services that consumed the exchange feed and passed ticks through Kafka using Protocol Buffers. On the live path, Socket.IO delivered updates to clients subscribed to each instrument.
 
-## Architecture
+## Two kinds of position
 
-The pipeline separates ingest from delivery so each side can scale on its own:
+A sequence number tells us where a tick belongs in the exchange feed. A Kafka offset tells a consumer where to resume within a partition. If a consumer falls behind, it can replay stored records. If a tick never made it to Kafka, rewinding the consumer cannot bring it back.
 
-- **Go services** — ingest and processing run as Go services, chosen for cheap
-  concurrency and predictable latency under load.
-- **Kafka** — sits between ingest and fan-out as a buffer and decoupling layer,
-  so a burst on one side never stalls the other.
-- **Protocol Buffers** — the wire format throughout. Compact and fast to
-  encode/decode, which matters enormously when the same tick is serialised for
-  every subscriber.
-- **Socket.io delivery** — real-time stock ticks reach clients over Socket.io,
-  with three selectable subscription modes: **room-based** fan-out, an
-  **in-memory** path, and a **Redis-backed** mode for distributed subscription
-  state.
+## Where the load comes from
 
-## Engineering decisions
+One popular instrument can have many subscribers. We used Socket.IO rooms to group clients, in-memory maps for local lookup and Redis to coordinate subscriptions across processes.
 
-Offering three subscription modes was deliberate. Different workloads have
-different right answers — in-memory is fastest until you need more than one node;
-Redis coordinates across many. Making it a choice meant the system fit
-the deployment instead of forcing one trade-off everywhere.
+FrontPage grew from about 15,000 to 200,000 daily users during this work. For capacity planning, I would look at simultaneous subscriptions, consumer lag and the age of the last displayed price.
 
-Scaling to 200k DAU also meant attacking the database. Queue-based batching and
-granular session controls reduced session-refresh DB calls by **92%**; and caching page renders in Redis took HTML build + load from **600ms
-to 60ms** — a 10× win that compounded across every request.
-
-## Outcome
-
-A real-time data path that carried daily users from 15k to 200k in 14 weeks —
-and stayed fast while doing it. The lesson I keep: at scale, the wins are rarely one
-clever thing. They are a dozen unglamorous decisions — batch this, cache that,
-decouple here — each removing a little load.
+[Read the market replay example](/blog/market-data-replay)
