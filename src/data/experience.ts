@@ -27,13 +27,13 @@ export const experience: Experience[] = [
       'Built and own the Go financial-planning backend for the UAE and Saudi markets, including its projection, recommendation, and data-import engines.',
       'Led Polaris recommendations from design through development. The detail pages became our leading source of advisor bookings.',
       'Moved transaction processing to Temporal so workflows could resume after pod restarts and we could trace recurring timeouts.',
-      'Migrated the web app from MUI to Tailwind and built responsive React components.',
+      'Built Vera’s internal Slack assistant for advisors, including retrieval, client context and escalation.',
     ],
     stack: ['Go', 'MySQL', 'Temporal', 'React', 'Tailwind'],
   },
   {
     role: 'Software Engineer',
-    company: 'Front.Page',
+    company: 'FrontPage',
     tag: 'YC S’21',
     period: 'Jan 2022 — Jan 2025',
     summary:
@@ -41,7 +41,7 @@ export const experience: Experience[] = [
     highlights: [
       'Built a real-time stock-data pipeline with Go, Kafka and Protocol Buffers — as the platform grew from about 15K to 200K daily users.',
       'When personalized ranking failed to increase feed swipes, we moved recommendations to post detail pages. Visits to those pages rose 2.4×.',
-      'Built a retrieval-augmented moderation bot that reduced queries reaching humans by 90–95%.',
+      'Built a moderation agent that reranked policy passages and escalated unresolved questions to a human.',
       'Batched session refreshes and used Redis for unread counts and HTML caching.',
       'Helped migrate services from Python to Node.js and integrated Razorpay payments.',
       'Designed real-time stock ticks over Socket.io with room-based, in-memory and Redis-backed subscription modes.',
@@ -57,7 +57,7 @@ export const experience: Experience[] = [
     ],
   },
   {
-    role: 'Co-Founder & Backend Engineer (part-time)',
+    role: 'Co-Founder & CTO (part-time)',
     company: 'Stumble App',
     companyUrl: 'https://www.linkedin.com/company/stumble-app/',
     period: 'Feb 2023 — Aug 2024',
