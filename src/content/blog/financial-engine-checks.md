@@ -8,36 +8,52 @@ draft: false
 
 *Engineering credit · Sarthak Agrawal, software engineer on the Vault team. The simplified example uses invented amounts and no client records.*
 
-A retirement projection can be wrong by seven figures while every individual calculation looks reasonable. At Vault, the checks I built around our planning engine caught a case where retirement savings were counted twice. The existing unit tests had passed.
+At Vault Wealth, our planning engine once counted the same retirement savings twice. The projection was off by seven figures. The unit tests passed.
 
-The most useful question turned out to be a very plain one. Where did the extra money come from?
+The question I use to explain the bug is simple. **Where did the extra money come from?**
 
-## A small version of the problem
+## A transfer that passes the obvious tests
 
-Imagine a plan with 80 units in a retirement account and 20 in cash. The user moves 10 from cash into retirement. For this example there are no fees, returns or outside contributions.
+Take a retirement balance of 80 and a cash balance of 20. Move 10 from cash into retirement. For this example, assume no fees, returns or contributions.
 
 | State | Cash | Retirement | Total |
 | --- | ---: | ---: | ---: |
 | Before | 20 | 80 | 100 |
-| Correct transfer | 10 | 90 | 100 |
-| Credit applied twice | 10 | 100 | 110 |
+| After a correct transfer | 10 | 90 | 100 |
+| After a duplicate credit | 10 | 100 | 110 |
 
-The final row contains two positive balances. A test that checks only that cash decreased, retirement savings grew and neither account went negative would accept it. The extra 10 becomes obvious once the test adds the accounts together.
+In the last row, cash went down, retirement savings went up and both balances stayed positive. Three reasonable checks pass. The fourth, adding the balances together, exposes the extra 10.
 
-This is an illustration of a conservation check. The actual client scenario and implementation details stay private.
+This is a simplified illustration of the accounting error. The actual plan and implementation details are private.
 
-## Two ways to catch a bad change
+## What happens if a goal falls on retirement day?
 
-I added a pre-merge comparison that ran the proposed engine against copies of existing planning scenarios and compared its outputs with production. That catches combinations of inputs a developer may never think to put in a fixture. When the result moves, the reviewer needs to explain why.
+I generated plans by combining conditions the product allowed. Retirement could start early. An education expense could move. A goal could fall before retirement, after it or on the same date.
 
-Replay has an obvious blind spot. If both versions count the same balance twice, their outputs agree. I generated combinations of early retirement, different goal dates and delayed education expenses. An agent reviewed individual plans for plausibility. Separately, I added accounting checks to detect money created or lost in the calculation. Once a case includes returns, contributions, spending or fees, the check has to account for those flows explicitly.
+The last case is the one I would start with in a review. Imagine two sections of code, one for saving before retirement and another for spending during retirement. If each includes the boundary date, a payment on that date can be processed twice. Moving the payment one day in either direction can make the failure disappear.
 
-For the example above, the expected change in total assets is zero. In a more complicated plan, the useful quantity is the difference left over after accounting for every legitimate change.
+That example explains the test design. It does not identify the cause of the original double count.
 
-## A different check for the user interface
+I had an agent review individual projections for plausibility. For the arithmetic, I wanted a check with an explicit answer.
 
-A recommendation preview makes a promise to the user. If the app shows what will happen after a choice, applying that choice should produce the same result. I built the recommendation engine to precompute each option’s effect. Across 1,416 options tested, we found zero differences between preview and selection.
+## Checking the result from two directions
 
-Consistency is useful, but two views can agree on the same bad number. That is why I keep the checks separate. Replay asks what changed. Accounting checks ask whether the result is possible. The preview check asks whether the product kept its promise.
+Before merging a change, I replayed existing planning scenarios against the proposed engine and compared the outputs with production. If a retirement date moved or a balance changed, the reviewer had a concrete difference to explain.
+
+Both versions could also agree on the same error. So I checked whether the change in total assets could be explained by the cash flows in the plan. In a simple model with no other flows, the following amount should be zero.
+
+```text
+closing assets − opening assets
+− contributions − investment gains
++ spending + fees
+```
+
+Investment gains are signed, so losses enter as negative gains. Transfers between accounts disappear from this calculation. The duplicate credit in the table leaves a residual of 10.
+
+## Another way to be consistently wrong
+
+I built the recommendation engine to show clients a preview of each choice. Across 1,416 options we tested, every preview matched the result after selection.
+
+That is a useful product guarantee. Yet a preview of 110 followed by a final balance of 110 would pass it. The accounting check is what tells us the balance should have been 100.
 
 [See the engineering résumé](/resume/backend) · [Explore durable financial workflows](/work/durable-workflows) · [Read how I isolated a failed ingestion run](/blog/high-signal-generation-failures)
